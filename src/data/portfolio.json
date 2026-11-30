@@ -309,11 +309,15 @@
           },
           {
             "name": "Architecture",
-            "text": "14 decision records so far. Express stays at the edge, so business logic never imports it. The whole API shares one response envelope and a fixed set of error codes. Every response and log line carries a request ID. Stock changes are stored as new rows and never edited in place."
+            "text": "16 decision records so far. Express stays at the edge, so business logic never imports it. The whole API shares one response envelope and a fixed set of error codes. Every response and log line carries a request ID. Stock changes are stored as new rows and never edited in place. Agents' code must pass anti-slop lint rules through Oxlint. Every form parses with zod before anything leaves the browser."
+          },
+          {
+            "name": "Frontend",
+            "text": "The home page is being built from the Figma design, one band at a time, phone first and then tablet and desktop. The navbar, the hero with its sign-up form and several bands are merged. It isn't live yet."
           },
           {
             "name": "Design",
-            "text": "Designed, not built. I had Claude Design generate four directions on the same data, picked one, and refined it over two more rounds, with three options only for the two parts I was unsure about. Then I ran a design psychology audit."
+            "text": "I had Claude Design generate four directions on the same data, picked one, and refined it over two more rounds, with three options only for the two parts I was unsure about. Then I ran a design psychology audit."
           },
           {
             "name": "Scope",
@@ -325,13 +329,13 @@
           },
           {
             "name": "Records",
-            "text": "250+ commits since 13 Sep 2026, a dated log of every product decision with its source, and a log of open questions."
+            "text": "450+ commits since 13 Sep 2026, a dated log of every product decision with its source, and a log of open questions."
           }
         ],
         "notes": [
-          "The frontend is planned in Next.js with Radix and SCSS, desktop first. One pnpm check command is the definition of done, and a commit hook blocks secrets before they reach the repo."
+          "The frontend is Next.js, React and SCSS modules. One pnpm check command is the definition of done, and a commit hook blocks secrets before they reach the repo."
         ],
-        "stack": ["Node 24", "TypeScript 7", "Express 5", "PostgreSQL", "Drizzle", "zod", "pino", "helmet", "pnpm", "Biome", "knip", "secretlint", "husky"],
+        "stack": ["Node 24", "TypeScript 7", "Express 5", "Next.js 16", "React 19", "SCSS", "PostgreSQL", "Drizzle", "zod", "pino", "helmet", "pnpm", "Biome", "Oxlint", "knip", "secretlint", "husky"],
         "codeNote": {
           "text": "The repo is private. I can walk you through the ADRs and the decision log.",
           "linkLabel": "Ask for a walkthrough →",
@@ -348,7 +352,7 @@
       {
         "id": "setup",
         "heading": "The setup",
-        "meta": "Tools I use, not tools I built",
+        "meta": "Tools I use, plus Slimes, which I built",
         "body": [
           "These are the tools I use every day."
         ],
@@ -373,7 +377,8 @@
         "notes": [
           "Some decisions never go to an agent, and the project's instructions say so. I decide what gets built next. I write every spec and get grilled on it before any code. I do code review and merging. And I keep one-way doors, meaning anything expensive to undo, like a database table, the API's shape, deleting data, security or a new package. Two-way doors go fast. Ritulo's design is frozen, but its new tables still wait for a spec.",
           "Every handoff comes back with a receipt: the objective, what changed, what was verified, what wasn't, the risks and the approval needed. I review against the receipt instead of taking the agent's word that it's done.",
-          "When a mistake repeats, it moves down a ladder: first an explanation, then a checklist, a template, an automated check, and finally an enforced policy."
+          "When a mistake repeats, it moves down a ladder: first an explanation, then a checklist, a template, an automated check, and finally an enforced policy.",
+          "Slimes is the part I built on top, my private software factory. firstmate starts the agents, and Slimes is what they run. Its stations are hooks that check every edit. One refuses code while the task card has an open gap. One blocks edits to the answer key I signed. One refuses edits to .env files. When an agent stops, the project's check must pass before it hands off."
         ]
       },
       {
@@ -381,7 +386,7 @@
         "heading": "Skills for planning and deciding",
         "meta": "Private library · built from real project work",
         "body": [
-          "31 skills in a private library, each with one narrow job. Agents load them while they work, and a skill only goes public after it has held up in real use."
+          "40 skills in a private library, each with one narrow job. Agents load them while they work, and a skill only goes public after it has held up in real use."
         ],
         "items": [
           {
@@ -411,6 +416,22 @@
           {
             "name": "project-map",
             "text": "Keeps each project's map of where information lives."
+          },
+          {
+            "name": "echo",
+            "text": "Leads any task. It closes open decisions and writes a brief before work starts, then has a fresh agent check the result at handoff."
+          },
+          {
+            "name": "plan-with-me",
+            "text": "A timed planning meeting that turns a topic or a new idea into a clear plan."
+          },
+          {
+            "name": "first-principles",
+            "text": "A short briefing before a task. It says why the task matters, what it changes, and the idea under it, told through a picture I already know."
+          },
+          {
+            "name": "first-look",
+            "text": "Takes a new idea to a running first look in two to three hours, with me at every fork. Then I keep it or drop it."
           }
         ],
         "links": [
@@ -449,6 +470,10 @@
           {
             "name": "semantic-html",
             "text": "Short markup rules, about 780 tokens, covering only the calls models get wrong when nobody tells them."
+          },
+          {
+            "name": "design-options-worker",
+            "text": "Makes four design options for a product's flow inside one locked look. I pick one, and a reviewer skill improves it."
           }
         ]
       },
@@ -499,6 +524,14 @@
           {
             "name": "bug-report-walkthrough",
             "text": "Builds a reproducible bug report one section at a time, then assembles it into a prompt."
+          },
+          {
+            "name": "record-writer",
+            "text": "Writes decision records a person reads in 30 seconds. It weighs the decision before it writes."
+          },
+          {
+            "name": "write-like-koala",
+            "text": "Writes plain text with no AI filler, as a short fable or as a letter shaped like Amazon's shareholder letters. A planning version asks what the piece is for first."
           }
         ]
       },
