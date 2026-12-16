@@ -1,38 +1,41 @@
+import { useId } from 'react'
 import type { EducationData } from '@/types/portfolio'
-import { SectionLabel } from '@/components/ui/SectionLabel'
 import styles from './EducationSection.module.scss'
 
-interface EducationSectionProps {
-  data: EducationData
+const { section, heading, list, institution, detail } = styles
+
+const DETAIL_SEPARATOR = ' · '
+
+interface EducationSectionPropsInterface {
+  readonly education: EducationData
 }
 
-export function EducationSection({ data }: Readonly<EducationSectionProps>) {
+const EducationSection = (props: EducationSectionPropsInterface) => {
+  const { education } = props
+  const headingId = useId()
+  const entries = education.entries.map(({ institution: institutionName, degree, place, finished, url }) => ({
+    institutionName,
+    url,
+    detailText: [degree, place, finished].join(DETAIL_SEPARATOR),
+  }))
+
   return (
-    <section id="education" className={styles.education} aria-label="Education">
-      <div className={styles.educationInner}>
-        <SectionLabel text={data.label} as="h2" />
-        <div className={styles.educationList}>
-          {data.entries.map((entry) => (
-            <div key={entry.institution} className={styles.educationItem}>
-              <div className={styles.educationItemMain}>
-                <a
-                  href={entry.url}
-                  className={styles.educationInstitution}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {entry.institution}
-                </a>
-                <p className={styles.educationDegree}>{entry.degree}</p>
-              </div>
-              <div className={styles.educationItemMeta}>
-                <time className={styles.educationPeriod}>{entry.period}</time>
-                <span className={styles.educationLocation}>{entry.location}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+    <section id="education" className={section} aria-labelledby={headingId}>
+      <h2 id={headingId} className={heading}>
+        {education.heading}
+      </h2>
+      <ul className={list}>
+        {entries.map(({ institutionName, url, detailText }) => (
+          <li key={url}>
+            <a className={institution} href={url} title={institutionName}>
+              {institutionName}
+            </a>
+            <p className={detail}>{detailText}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
+
+export default EducationSection

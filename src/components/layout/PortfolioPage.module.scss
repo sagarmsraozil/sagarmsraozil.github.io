@@ -1,0 +1,30 @@
+@use "../../styles/breakpoints" as bp;
+
+// The skip link lands here; leave a little room above it.
+.main {
+  scroll-margin-top: var(--space-md);
+}
+
+.page {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+
+// Phone and tablet: one column. From desktop: Grid, the content in a flexible track
+// and the contact card in a fixed one. align-items start keeps the card's cell its own
+// height, so the card can stick while the long content column scrolls past it.
+.body {
+  display: grid;
+  padding-bottom: var(--space-2xl);
+
+  @include bp.mq(desktop) {
+    grid-template-columns: minmax(0, 1fr) var(--aside-width);
+    gap: var(--listing-gap);
+    align-items: start;
+  }
+}
+
+.content {
+  min-width: 0;
+}

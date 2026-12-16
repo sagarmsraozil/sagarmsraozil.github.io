@@ -1,0 +1,113 @@
+@use "../../styles/a11y";
+@use "../../styles/type";
+
+// Flow layout: the parts read top to bottom.
+.card {
+  min-width: 0;
+}
+
+.figure {
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--space-sm);
+  overflow: hidden;
+  border-radius: var(--radius-figure);
+}
+
+.title {
+  @include type.style(label);
+}
+
+.where {
+  margin-top: var(--space-2xs);
+  @include type.style(small);
+  color: var(--ink-muted);
+}
+
+.total {
+  margin-top: var(--space-xs);
+  @include type.style(label);
+}
+
+// Flex row: an 8px dot, then the label.
+.status {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  margin-top: var(--space-xs);
+  @include type.style(micro);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border-radius: var(--radius-pill);
+  }
+}
+
+.statusLive::before {
+  background: var(--figure-primary);
+}
+
+.statusStopped::before {
+  background: var(--ink-faint);
+}
+
+.statusPreLaunch::before {
+  background: var(--figure-highlight);
+}
+
+.details {
+  margin-top: var(--space-sm);
+  border-top: 1px solid var(--hairline);
+}
+
+// Left as a list item so the browser's open and closed marker shows.
+// 44px tall so it's easy to tap: 18px of text plus 13px above and below.
+.summary {
+  padding-block: calc((var(--control-height-quiet) - 1.125rem) / 2);
+  @include type.style(small-strong);
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--ink-muted);
+    }
+  }
+}
+
+.summaryContext {
+  @include a11y.visually-hidden;
+}
+
+.bullets {
+  display: grid;
+  gap: var(--space-xs);
+  padding-left: var(--space-md);
+  list-style: disc;
+}
+
+.stack {
+  margin-top: var(--space-sm);
+  @include type.style(small);
+  color: var(--ink-muted);
+}
+
+.links {
+  display: grid;
+  gap: var(--space-2xs);
+  margin-top: var(--space-xs);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height-quiet);
+  @include type.style(small-strong);
+  overflow-wrap: anywhere;
+}
+
+.linkNote {
+  @include type.style(small);
+  color: var(--ink-muted);
+}

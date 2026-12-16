@@ -1,0 +1,45 @@
+@use "../../styles/breakpoints" as bp;
+@use "../../styles/type";
+
+.section {
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.heading {
+  margin-bottom: var(--space-md);
+  @include type.style(heading);
+}
+
+// Grid: one column on a phone, two equal columns from the cards width, like amenity rows.
+.list {
+  display: grid;
+  gap: var(--space-md) var(--space-xl);
+
+  @include bp.mq(cards) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Flex row: the icon keeps its 24px, the text takes the rest.
+.item {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+}
+
+.icon {
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  color: var(--ink);
+}
+
+.itemTitle {
+  @include type.style(label);
+}
+
+.itemDetail {
+  @include type.style(small);
+  color: var(--ink-muted);
+}

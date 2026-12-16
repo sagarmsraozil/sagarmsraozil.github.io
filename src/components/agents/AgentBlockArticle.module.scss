@@ -1,0 +1,61 @@
+@use "../../styles/breakpoints" as bp;
+@use "../../styles/type";
+
+// Grid with one column: a steady gap between the parts, no margins to manage.
+.block {
+  display: grid;
+  gap: var(--space-sm);
+  scroll-margin-top: var(--space-lg);
+}
+
+.heading {
+  @include type.style(label);
+}
+
+.meta {
+  @include type.style(small);
+  color: var(--ink-muted);
+}
+
+.paragraph {
+  max-width: var(--reading-max);
+}
+
+.lines {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: var(--reading-max);
+}
+
+// Phone: the name sits above its text. From the cards width: Grid, a fixed name column
+// on the left so every text starts on the same line.
+.line {
+  display: grid;
+  gap: 0 var(--space-md);
+
+  @include bp.mq(cards) {
+    grid-template-columns: var(--line-name-width) minmax(0, 1fr);
+  }
+}
+
+.lineName {
+  font-weight: 500;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-lg);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height-quiet);
+  @include type.style(small-strong);
+}
+
+.linkNote {
+  @include type.style(small);
+  color: var(--ink-muted);
+}

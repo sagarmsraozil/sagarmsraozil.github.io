@@ -1,0 +1,36 @@
+@use "../../styles/type";
+
+.footer {
+  border-top: 1px solid var(--hairline);
+}
+
+// Flex row: two groups pushed apart, wrapping to two lines on a phone.
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--space-lg) var(--edge);
+}
+
+.links {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+// 44px tall so the links are easy to tap.
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height-quiet);
+  padding-inline: var(--space-xs);
+  @include type.style(small-strong);
+}
+
+.copyright {
+  @include type.style(small);
+  color: var(--ink-muted);
+}

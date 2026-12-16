@@ -1,0 +1,53 @@
+@use "../../styles/a11y";
+@use "../../styles/breakpoints" as bp;
+@use "../../styles/type";
+
+// The only element that uses the accent colour.
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--control-height);
+  padding-inline: var(--space-lg);
+  background: var(--action-fill);
+  @include type.style(label);
+  color: var(--action-ink);
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--action-fill-hover);
+    }
+  }
+
+  @include bp.mq(phone-wide) {
+    width: auto;
+  }
+}
+
+// Fills the contact card's column at every width.
+.buttonStretch {
+  @include bp.mq(phone-wide) {
+    width: 100%;
+  }
+}
+
+.buttonCompact {
+  width: auto;
+  min-height: var(--control-height-compact);
+  padding-inline: var(--space-md);
+  @include type.style(small-strong);
+
+  // Touch: a 44px target.
+  @media (pointer: coarse) {
+    min-height: var(--control-height-quiet);
+  }
+}
+
+.status {
+  @include a11y.visually-hidden;
+}

@@ -1,619 +1,304 @@
 {
-  "meta": {
-    "title": "Sagar Mishra | Full-Stack Engineer",
-    "description": "Full-stack engineer in Melbourne with about 4 years in TypeScript, Node.js, React and PHP. Two years at Programiz, then led four engineers at Jobss.ai.",
-    "phone": "0424 308 228",
-    "location": "Melbourne, VIC",
-    "workRights": "Full work rights (visa 485, to Oct. 2028)",
-    "social": {
-      "linkedin": "https://www.linkedin.com/in/sagar-mishra-a3455121b/",
-      "github": "https://github.com/sagarmsraozil",
-      "x": "https://x.com/SagarMi31569172"
-    }
-  },
-  "navigation": {
-    "name": "Sagar Mishra",
-    "links": [
-      { "label": "Summary", "href": "#summary" },
-      { "label": "Skills", "href": "#skills" },
-      { "label": "Agentic", "href": "#ai-engineering" },
-      { "label": "Experience", "href": "#experience" },
-      { "label": "Projects", "href": "#projects" },
-      { "label": "Education", "href": "#education" },
-      { "label": "References", "href": "#references" },
-      { "label": "Resume", "href": "/Sagar_Mishra_Full_Stack_Engineer_Resume_Final.pdf", "download": true }
-    ]
-  },
   "header": {
     "name": "Sagar Mishra",
-    "title": "Full-Stack Engineer",
-    "titleStack": "React · Next.js · Node.js · TypeScript · PostgreSQL · Laravel",
     "photoSrc": "/sagar.jpeg",
-    "photoAlt": "Sagar Mishra",
-    "workRights": "Full work rights (visa 485, to Oct. 2028)",
-    "contact": {
-      "location": "Melbourne, VIC",
-      "phone": "0424 308 228",
-      "phoneHref": "tel:+61424308228",
-      "email": "sagarcrcoc@gmail.com",
-      "links": [
-        { "label": "LinkedIn", "href": "https://www.linkedin.com/in/sagar-mishra-a3455121b/" },
-        { "label": "GitHub", "href": "https://github.com/sagarmsraozil" }
-      ]
-    },
-    "ctaPrimary": { "label": "See my work →", "href": "#experience" },
-    "ctaSecondary": { "label": "Download resume", "href": "/Sagar_Mishra_Full_Stack_Engineer_Resume_Final.pdf" }
-  },
-  "summary": {
-    "label": "SUMMARY",
-    "heading": "I ask a lot of questions before I write code.",
-    "body": [
-      "I'm a full-stack engineer with about four years of production work. I spent two years at Programiz, which exists to make programming easier to learn, writing the code behind Programiz Pro for over 100,000 paid learners. I built the course flow APIs, the learner dashboard and the certificate engine, and I integrated Paddle, which every paid learner pays through. At Jobss.ai I was a software engineer and led four engineers on a Laravel work marketplace that's live in production. I was responsible for authentication, role-based access, the employer workspace and the marketplace search. Most recently I worked freelance as lead engineer for a team of three, building the Next.js site where Melbourne customers find and order a rubbish removal service.",
-      "Before Jobss.ai I co-founded Iruka Technologies, a startup building stock and order tools for small clothing sellers. I led a team of three on two connected systems: a warehouse platform with a locking stock ledger in PostgreSQL, and a multi-tenant Next.js storefront with its own payment service. Development stopped in January 2026, before launch. Day to day I work in React, Next.js, Node.js, TypeScript, PostgreSQL and Laravel.",
-      "Some of those questions sound obvious. I ask them anyway, because now and then the answer isn't what anyone assumed, and I'd rather find that out before the code exists.",
-      "I'm from Nepal and live in Melbourne, where I recently finished a Master's in Software Engineering. Outside work I read, travel when I can, and watch a lot of anime."
+    "navLabel": "Main",
+    "links": [
+      { "label": "What I bring", "href": "#bring" },
+      { "label": "Work", "href": "#work" },
+      { "label": "AI agents", "href": "#agents" },
+      { "label": "Not yet proven", "href": "#not-yet-proven" },
+      { "label": "References", "href": "#references" },
+      { "label": "Contact", "href": "#contact" }
     ],
-    "languages": [
-      { "name": "English", "level": "fluent" },
-      { "name": "Nepali", "level": "native" },
-      { "name": "Hindi", "level": "fluent" }
-    ]
+    "resume": {
+      "label": "Resume (PDF)",
+      "href": "/Sagar_Mishra_Full_Stack_Engineer_Resume_Final.pdf",
+      "dialogTitle": "Resume",
+      "downloadLabel": "Download PDF",
+      "closeLabel": "Close",
+      "frameTitle": "Sagar Mishra's resume"
+    }
   },
-  "skills": {
-    "label": "TECHNICAL SKILLS",
-    "categories": [
-      {
-        "name": "Languages",
-        "items": ["TypeScript", "JavaScript", "PHP", "Python", "SQL", "HTML", "CSS", "C#", "Kotlin"]
-      },
-      {
-        "name": "Frontend",
-        "items": ["React", "Next.js", "React Query", "Zustand", "Tailwind CSS", "Server-side rendering", "Static generation", "Technical SEO"]
-      },
-      {
-        "name": "Backend",
-        "items": ["Node.js", "Express", "Laravel", "Django", "REST APIs", "Authentication", "Role-based access control", "Payment integration", "Webhooks", "Idempotency", "Multi-tenancy", "State machines", "Microservices", "Monoliths"]
-      },
-      {
-        "name": "Data",
-        "items": ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Drizzle", "Sequelize", "Mongoose", "Schema design", "Data modelling", "Concurrency control", "Row-level locking", "Caching"]
-      },
-      {
-        "name": "Testing & CI",
-        "items": ["Playwright", "Cypress", "Selenium", "End-to-end testing", "GitHub Actions", "CI/CD"]
-      },
-      {
-        "name": "Practices",
-        "items": ["Agile", "Scrum", "Kanban", "Spec-driven development", "AI-assisted development", "Code review", "Sprint planning", "Requirements gathering", "Product analytics & instrumentation"]
-      },
-      {
-        "name": "Tools",
-        "items": ["Git", "Jira", "Trello", "Asana", "Postman", "Sentry", "Vercel", "DigitalOcean", "Claude Code", "Directus", "Mixpanel", "Microsoft Clarity", "Lighthouse", "Figma"]
-      },
-      {
-        "name": "Currently learning",
-        "items": ["Agentic engineering"]
-      }
-    ]
-  },
-  "experience": {
-    "label": "EXPERIENCE",
-    "heading": "Where I've worked.",
-    "entries": [
-      {
-        "id": "melbourne-cheap-rubbish-removal",
-        "company": "Melbourne Cheap Rubbish Removal",
-        "product": "A rubbish removal service in Melbourne. Its website is where customers find the service and order it. I did this work freelance, alongside my other roles.",
-        "links": [
-          { "label": "melbournecheaprubbishremoval.com.au", "href": "https://www.melbournecheaprubbishremoval.com.au/", "kind": "site" }
-        ],
-        "role": "Lead Engineer (freelance)",
-        "period": "Jan 2026 – Sep 2026",
-        "location": "Melbourne, Australia",
-        "tags": ["Team Leadership", "Next.js", "SEO"],
-        "bullets": [
-          "Led a team of three, with one senior engineer and one senior designer, to build the site where Melbourne customers find and order the service.",
-          "Built it in TypeScript and Next.js with a focus on SEO.",
-          "The owner reports traffic up 20%, and orders now arriving by WhatsApp and email, where none came through before launch."
-        ],
-        "stack": ["TypeScript", "Next.js"]
-      },
-      {
-        "id": "jobs-ai",
-        "company": "Jobss.ai",
-        "product": "A work marketplace that puts hourly tasks and long-term jobs on one platform. Employers use it to hire applicants and allocate workers. The aim is one place where people find work, whether they need a few hours of it or a career, and where employers find them. Live in production, built in Laravel and PHP with Blade views from Figma designs.",
-        "links": [
-          { "label": "jobss.ai", "href": "https://jobss.ai/", "kind": "site" }
-        ],
-        "role": "Software Engineer",
-        "period": "Feb 2026 – May 2026",
-        "location": "Melbourne, Australia",
-        "tags": ["Team Leadership", "Marketplace", "Auth"],
-        "bullets": [
-          "Led four engineers. I turned the founder's requirements into tasks, made the architecture decisions and reviewed all 25+ pull requests before they merged.",
-          "Built authentication and role-based access control for four roles, all checked against one permission model.",
-          "Built the employer workspace in Laravel and Blade with one designer and four developers. An employer posts a job or task there, then moves applicants through review, shortlist and rejection.",
-          "Marketplace search runs on a single index for both sides. Employers use it to find people, seekers use it to find work.",
-          "I picked cursor-based pagination over offset for the job and task feeds, because offset gets slower the deeper you page. Each feed is scoped to active dates.",
-          "Wrote the allocation logic that spreads available workers across open jobs and tasks based on demand."
-        ],
-        "stack": ["Laravel", "PHP", "Blade"]
-      },
-      {
-        "id": "iruka",
-        "company": "Iruka Technologies Pvt. Ltd.",
-        "product": "A registered Nepal startup I co-founded to give small clothing sellers the stock and order tools that large retailers have. Many of them sell through social media, track stock by hand and can't tell a buyer where an order is. There were three of us, two co-founders and one paid intern, and we built two connected products for them: Nexus for the warehouse and Aroma for the storefront. Development stopped in January 2026, before launch.",
-        "role": "Co-founder & Software Engineer",
-        "period": "Mar 2024 – Jan 2026",
-        "location": "Kathmandu, Nepal (remote from Melbourne)",
-        "tags": ["Startup", "Architecture", "Team Leadership"],
-        "bullets": [
-          "Owned architecture, backend, frontend and code review for both products, and led a team of three with my co-founder and a paid intern.",
-          "Wrote the specs, had AI coding tools build against them, and reviewed over 400 pull requests.",
-          "Ran CI/CD pipelines that tested each change and deployed it to DigitalOcean.",
-          "Mentored our intern, a fresh graduate, on pragmatic code and tools by reviewing their work."
-        ],
-        "stack": ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "Redis"]
-      },
-      {
-        "id": "programiz",
-        "company": "ParewaLabs (Programiz)",
-        "product": "Programiz exists to make programming easier to learn. Its free tutorials and online compiler reach millions of beginners every month, and Programiz Pro, which I worked on, turns that into guided, paid courses for over 100,000 learners.",
-        "links": [
-          {
-            "label": "programiz.pro",
-            "href": "https://programiz.pro/",
-            "note": "what I built",
-            "kind": "site"
-          },
-          {
-            "label": "programiz.com",
-            "href": "https://www.programiz.com/",
-            "note": "the parent site",
-            "kind": "site"
-          }
-        ],
-        "role": "Software Engineer",
-        "period": "Oct 2021 – Nov 2023",
-        "location": "Kathmandu, Nepal",
-        "tags": ["EdTech", "Product Engineering", "Team Leadership"],
-        "bullets": [
-          "Built the course flow APIs in Node.js, TypeScript and MySQL, and the learner dashboard on programiz.pro. Over 100,000 paid learners use them to work through and finish a course.",
-          "Integrated the Paddle payment API after agreeing the payment flow with the founder. I wrote the webhooks and the checkout iframe messaging, and fixed its live failures reported by Sentry. Every paid learner still pays through that flow.",
-          "Built the certificate engine in Node.js and TypeScript and fixed its live errors in production. It has issued over 100,000 verified completion certificates.",
-          "Built annotations for the online compiler on programiz.com, which gets around 23 million visits a month. Python output was arriving over the socket in pieces, and with the principal engineer I fixed it with a heartbeat that joins the pieces into one response.",
-          "Led a Scrum team of six on Programiz Reports, a feature for beginners learning to program. I agreed its priority with the founder and scoped the sprints with the project manager, and we went from the content team's requirements to release in two weeks.",
-          "Integrated sensAI, an LLM-backed tutor, into the exercise page. Learners ask it about 300 questions a day.",
-          "Wrote Playwright tests for the payment modules and Cypress tests for the frontend, in a GitHub Actions pipeline that deployed four production apps to DigitalOcean: the course flow APIs, the certificate engine, the online compiler and the learner dashboard.",
-          "Added Mixpanel and Microsoft Clarity to the landing pages, then rewrote the pages based on what people actually did on them."
-        ],
-        "stack": ["Node.js", "TypeScript", "MySQL", "React", "Next.js", "Paddle", "C#", "Python", "Directus", "Mixpanel", "Sentry", "Playwright", "Cypress", "GitHub Actions", "DigitalOcean"]
-      }
-    ]
-  },
-  "projects": {
-    "label": "PROJECTS",
-    "heading": "Systems I designed and led.",
-    "entries": [
-      {
-        "id": "nexus",
-        "name": "Nexus: warehouse management platform",
-        "description": "Small clothing sellers lose track of their stock. Units go missing, and every order gets picked and packed by hand. Nexus set out to give them a warehouse that knows where each item is and what state each order is in. My team of three built it at Iruka, and it syncs stock and order state with Aroma.",
-        "period": "Feb 2025 – Jan 2026",
-        "tags": ["Systems Design", "Inventory", "State Machines"],
-        "bullets": [
-          "Modelled the warehouse as a labelled tree, so I can look up any item's exact location in seconds.",
-          "Product drops run through a state machine covering supplier onboarding, lot negotiation, intake and lot-level pricing. A drop can't jump a stage.",
-          "Designed the stock ledger in PostgreSQL. It locks rows with SELECT FOR UPDATE, so two buyers can't claim the same unit.",
-          "Built lot-aware replenishment with a return-to-order path. A refund or exchange puts the stock back in the correct inventory state.",
-          "Designed the fulfilment pipeline. Cron jobs batch retail orders, and each order is its own state machine, tracked until it completes.",
-          "What I learned about stock that sits too long carries into Ritulo, which I'm now building with AI coding agents. I write the specs, agents implement them, and I review every change."
-        ],
-        "stack": ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Redis"],
-        "codeNote": {
-          "text": "The repo is private and development stopped before launch. I can walk you through the data model and the state machines.",
-          "linkLabel": "Ask for a walkthrough →",
-          "linkHref": "mailto:sagarcrcoc@gmail.com?subject=Nexus%20architecture%20walkthrough"
-        }
-      },
-      {
-        "id": "aroma",
-        "name": "Aroma: multi-tenant clothing e-commerce",
-        "description": "Built alongside Nexus at Iruka. A multi-tenant storefront that gives each small seller their own shop on shared infrastructure, with the checkout, payments and order tracking they can't offer when they sell only through social media.",
-        "period": "Mar 2024 – Jan 2026",
-        "tags": ["Multi-tenant", "E-commerce", "SSR / SSG"],
-        "bullets": [
-          "Designed the tenancy model. Each seller gets an isolated storefront, and all of them run on one shared backend.",
-          "Moved Aroma from MongoDB to PostgreSQL. Related entities that took several network round trips now come back in one join.",
-          "Specified checkout to reserve stock when an order is confirmed. An idempotency key stops a retry from creating a duplicate order.",
-          "Moved payments into their own service, with the eSewa and Khalti gateways behind one interface.",
-          "Orders go to Nexus through a shared Redis instance, with REST as the fallback. The catalogue is cached in Redis too.",
-          "Designed the buyer path in Next.js: search, product pages, cart, reservation, checkout and order history.",
-          "Catalogue pages use server rendering and static generation because they need to be indexed and load fast. Anything per-user is fetched on the client, with React Query holding the cache and Zustand holding the cart.",
-          "Ran Lighthouse on the product details page. Largest Contentful Paint (LCP) came in under two seconds.",
-          "Added an order-status view so buyers can track an order after paying. Sellers who only sell through social media can't offer that."
-        ],
-        "stack": ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Redis", "Directus", "React Query", "Zustand"],
-        "codeNote": {
-          "text": "The repo is private. It never launched, and it's wired into Nexus. Happy to walk through the tenancy model and how I split rendering.",
-          "linkLabel": "Ask for a walkthrough →",
-          "linkHref": "mailto:sagarcrcoc@gmail.com?subject=Aroma%20architecture%20walkthrough"
-        }
-      }
-    ],
-    "earlierLabel": "Earlier projects",
-    "earlier": [
-      {
-        "id": "hospital-eticket",
-        "name": "Hospital E-Ticketing",
-        "period": "Aug 2021 – Oct 2021",
-        "tags": ["Healthcare", "Full-stack"],
-        "summary": "Hospitals and doctors register on the platform and open weekly appointment slots, and patients book online. The backend uses an inversion-test algorithm to stop double bookings across the Doctor, Patient and Hospital Admin roles.",
-        "stack": ["React", "Node.js", "Chart.js"],
-        "links": [
-          {
-            "label": "Backend",
-            "href": "https://github.com/sagarmsraozil/ETicketing-Backend",
-            "kind": "repo"
-          },
-          {
-            "label": "Frontend",
-            "href": "https://github.com/Abishek180181/E-ticketing-Frontend",
-            "note": "built by a teammate",
-            "kind": "repo"
-          }
-        ]
-      },
-      {
-        "id": "futsal-finder",
-        "name": "Futsal Finder",
-        "period": "Oct 2020 – Jul 2021",
-        "tags": ["Matchmaking", "Android"],
-        "summary": "Tinder-style matchmaking for competitive futsal teams, as an Android app built in Kotlin, with a MERN web app alongside it. Teams set their preferences and get matched with nearby opponents and venues. It also had league and knockout tournaments, tiered battle seasons and court booking. This was the first full system I built.",
-        "stack": ["Kotlin", "Android", "React", "Node.js", "MongoDB"],
-        "links": [
-          {
-            "label": "Backend",
-            "href": "https://github.com/sagarmsraozil/FutsalBooking-Backend_Node-",
-            "kind": "repo"
-          },
-          {
-            "label": "Frontend",
-            "href": "https://github.com/sagarmsraozil/FutsalBooking_Frontend-React-",
-            "kind": "repo"
-          }
-        ]
-      }
-    ]
-  },
-  "aiEngineering": {
-    "label": "AGENTIC ENGINEERING",
-    "heading": "How I work with AI agents",
+  "listing": {
+    "galleryLabel": "Three things I built, drawn from the record",
+    "gallery": ["ledger", "pullRequests", "paddle"],
+    "title": "Full-stack engineer in Melbourne who builds what must not break, and ships it with AI agents",
+    "facts": ["About 4 years", "TypeScript, Node.js, React, PostgreSQL, Laravel", "Full work rights to Oct 2028"],
+    "name": "Sagar Mishra",
+    "photoSrc": "/sagar.jpeg",
+    "career": "Two years at Programiz · led four engineers at Jobss.ai · co-founded Iruka",
     "intro": [
-      "I run my development through AI coding agents, and I keep the decisions. I decide what gets built, write the spec it's built against, and review what comes back.",
-      "Nexus and Aroma were built this way by a team of three I led. I wrote the spikes and specs, AI models implemented against them, and I reviewed every pull request, over 400 in two years. Below is what I'm building now, the setup I use, and the skills I built for it."
+      "I ask a lot of questions before I write code. Some of them sound obvious. I ask them anyway, because now and then the answer isn't what anyone assumed, and I'd rather find that out before the code exists.",
+      "I'm from Nepal and live in Melbourne, where I finished a Master's in Software Engineering in July 2026. Below is the work, what it was for, and what still isn't proven."
+    ]
+  },
+  "bring": {
+    "heading": "What I bring",
+    "items": [
+      { "icon": "lock", "title": "Stock two buyers can't both claim", "detail": "Row-locked ledger and idempotent checkout, Iruka" },
+      { "icon": "card", "title": "Payments 100,000+ learners use", "detail": "Paddle integration, Programiz Pro" },
+      { "icon": "roles", "title": "Permissions for four roles", "detail": "One model, Jobss.ai, live" },
+      { "icon": "branch", "title": "124 PRs from AI agents, decisions kept", "detail": "Ritulo, 16 decision records" },
+      { "icon": "stages", "title": "A 40-skill agent workflow", "detail": "Slimes, seven stages, plan to pre-merge" },
+      { "icon": "check", "title": "Tests on money paths", "detail": "Playwright on auth and payments, Programiz" }
+    ]
+  },
+  "work": {
+    "heading": "Work",
+    "intro": "Six things I built that had to hold. Each card says what's live and what isn't. Open one to see how it works.",
+    "filterLabel": "Filter the work",
+    "resultsLabel": "Showing {shown} of {total}",
+    "filters": [
+      { "id": "all", "label": "All six" },
+      { "id": "money", "label": "Money and stock" },
+      { "id": "agents", "label": "AI agents" },
+      { "id": "lead", "label": "Leading a team" }
     ],
+    "detailsLabel": "How it works",
+    "cards": [
+      {
+        "id": "ledger",
+        "figure": "ledger",
+        "title": "A stock ledger two buyers can't both claim",
+        "where": "Iruka · Mar 2024–Jan 2026 · co-founder",
+        "total": "Row locks plus idempotent checkout",
+        "status": { "kind": "stopped", "label": "Stopped before launch" },
+        "tags": ["money", "lead"],
+        "bullets": [
+          "Iruka built stock and order tools for small clothing sellers. I owned architecture, backend, frontend and code review in a team of three, and reviewed 400+ pull requests.",
+          "The stock ledger in PostgreSQL locks rows with SELECT FOR UPDATE, so two buyers can't claim the same unit.",
+          "I specified checkout to reserve stock when an order is confirmed. An idempotency key stops a retry from creating a duplicate order.",
+          "Product drops run through a state machine, so a drop can't jump a stage. Each order is its own state machine too.",
+          "Product-page LCP came in under two seconds in Next.js."
+        ],
+        "stack": ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "Redis"],
+        "links": [
+          { "label": "Ask for a walkthrough by email", "href": "mailto:sagarcrcoc@gmail.com?subject=Iruka%20architecture%20walkthrough", "note": "private repo" }
+        ]
+      },
+      {
+        "id": "paddle",
+        "figure": "paddle",
+        "title": "Paddle checkout and the certificate engine",
+        "where": "Programiz · Oct 2021–Nov 2023",
+        "total": "100,000+ paid learners",
+        "status": { "kind": "live", "label": "Live" },
+        "tags": ["money", "lead"],
+        "bullets": [
+          "Integrated Paddle checkout and webhooks after agreeing the payment flow with the founder. Every paid learner still pays through it.",
+          "Built the certificate engine in Node.js and TypeScript. It has issued 100,000+ certificates, and I fixed its production errors.",
+          "Built the course flow APIs in TypeScript and MySQL and the React learner dashboard.",
+          "Wrote Playwright tests for authentication and payments, and deployed four production apps to DigitalOcean through GitHub Actions.",
+          "Led a Scrum team of six on Programiz Reports, from the content team's requirements to release in two weeks."
+        ],
+        "stack": ["Node.js", "TypeScript", "MySQL", "React", "Paddle", "Playwright"],
+        "links": [
+          { "label": "programiz.pro", "href": "https://programiz.pro/", "note": "what I built" }
+        ]
+      },
+      {
+        "id": "ritulo",
+        "figure": "pullRequests",
+        "title": "Ritulo, a warehouse app built with two agents",
+        "where": "Own product · since Sep 2026",
+        "total": "124 PRs merged in under three months",
+        "status": { "kind": "preLaunch", "label": "No users yet" },
+        "tags": ["agents"],
+        "bullets": [
+          "A web app for clothing merchants that tracks each lot of stock from order to sale, with a sell-by date for when it goes out of season.",
+          "Two AI coding agents work at a time. I write the agent instructions and 16 architecture decision records, and I review every change before merge.",
+          "A commit gate and lint rules block low-quality AI-generated code."
+        ],
+        "stack": ["Next.js", "TypeScript", "Express", "PostgreSQL"],
+        "links": [
+          { "label": "How I build Ritulo", "href": "#ritulo" }
+        ]
+      },
+      {
+        "id": "slimes",
+        "figure": "slimes",
+        "title": "Slimes, the skills my agents run",
+        "where": "Own tooling · since Nov 2026",
+        "total": "40 skills in seven stages",
+        "status": { "kind": "live", "label": "In use, private" },
+        "tags": ["agents"],
+        "bullets": [
+          "40 agent skills, chained in seven stages from planning a task to checking it before merge.",
+          "Hooks check every agent edit and block code changes while a task's spec has open questions."
+        ],
+        "stack": [],
+        "links": [
+          { "label": "More on Slimes", "href": "#slimes" }
+        ]
+      },
+      {
+        "id": "jobss",
+        "figure": "roles",
+        "title": "Role-based access on one permission model",
+        "where": "Jobss.ai · Feb–May 2026 · led four engineers",
+        "total": "Four roles, live platform",
+        "status": { "kind": "live", "label": "Live in production" },
+        "tags": ["lead"],
+        "bullets": [
+          "Jobss.ai puts hourly tasks and long-term jobs on one marketplace. I led four engineers to ship it from the founder's requirements, and reviewed all 25+ pull requests.",
+          "Built authentication and role-based access for four roles, all checked against one permission model.",
+          "Built the employer workspace, where an employer moves applicants through review, shortlist and rejection.",
+          "Picked cursor-based pagination over offset for the job and task feeds, because offset gets slower the deeper you page."
+        ],
+        "stack": ["Laravel", "PHP", "Blade"],
+        "links": [
+          { "label": "jobss.ai", "href": "https://jobss.ai/" }
+        ]
+      },
+      {
+        "id": "rubbish",
+        "figure": "search",
+        "title": "A Next.js site built with AI agents, for search",
+        "where": "Melbourne Cheap Rubbish Removal · freelance",
+        "total": "+20% traffic, owner-reported",
+        "status": { "kind": "live", "label": "Live" },
+        "tags": ["lead", "agents"],
+        "bullets": [
+          "Led a senior engineer and a senior designer to build the site where Melbourne customers order rubbish removal, from Jan to Sep 2026.",
+          "Built it in TypeScript and Next.js with AI coding agents, with a focus on SEO.",
+          "The owner reports 20% more traffic, and orders now arrive by WhatsApp and email."
+        ],
+        "stack": ["TypeScript", "Next.js"],
+        "links": [
+          { "label": "melbournecheaprubbishremoval.com.au", "href": "https://www.melbournecheaprubbishremoval.com.au/" }
+        ]
+      }
+    ]
+  },
+  "agents": {
+    "heading": "How I work with AI agents",
+    "intro": "I build with AI coding agents. Here is what I'm building that way now, the skills the agents run, and the setup around them.",
     "blocks": [
       {
         "id": "ritulo",
         "heading": "Ritulo",
         "meta": "Pre-launch · started Sep 2026 · private repo",
         "body": [
-          "A web app for clothing merchants. Each batch of stock, called a lot, is recorded with its variants, quantities and arrival date, and Ritulo draws a timeline over it: when the lot was ordered, arrived, was priced and sold, the plans along the way, and the look-backs that become lessons for the next lot of the same product.",
-          "Clothes don't rot. They go out of season. So every lot gets a market-level expiry date, the date it should be sold by. The aim is that a small merchant stops repeating the same buying mistakes, with notes like \"the offer should have started on 25 Sep\" carrying into the next order, and less stock left unsold. The merchant makes the calls, and the app only guides."
+          "Clothes don't rot. They go out of season. So every lot gets a sell-by date, and Ritulo draws a timeline over it: ordered, arrived, priced, sold, and a look-back that carries into the next order. The merchant makes the calls, and the app only guides."
         ],
         "items": [
-          {
-            "name": "Backend",
-            "text": "The skeleton is built and merged. It starts, validates its settings, connects to Postgres, reports its health and shuts down cleanly. The lot timeline is designed but not built yet."
-          },
-          {
-            "name": "Architecture",
-            "text": "16 decision records so far. Express stays at the edge, so business logic never imports it. The whole API shares one response envelope and a fixed set of error codes. Every response and log line carries a request ID. Stock changes are stored as new rows and never edited in place. Agents' code must pass anti-slop lint rules through Oxlint. Every form parses with zod before anything leaves the browser."
-          },
-          {
-            "name": "Frontend",
-            "text": "The home page is being built from the Figma design, one band at a time, phone first and then tablet and desktop. The navbar, the hero with its sign-up form and several bands are merged. It isn't live yet."
-          },
-          {
-            "name": "Design",
-            "text": "I had Claude Design generate four directions on the same data, picked one, and refined it over two more rounds, with three options only for the two parts I was unsure about. Then I ran a design psychology audit."
-          },
-          {
-            "name": "Scope",
-            "text": "I work in a fixed order: question it, delete what I can, simplify, speed up, then automate. The warehouse map, rooms and pricing are parked until the lot ledger proves itself. On 2 Oct a review showed the product had drifted into a layout builder. On 3 Oct I pulled it back to the ledger and moved maps to version 2."
-          },
-          {
-            "name": "Users",
-            "text": "None yet. My own business check flagged that no merchant has confirmed the problem, so it's written in the decision log where I can't ignore it."
-          },
-          {
-            "name": "Records",
-            "text": "450+ commits since 13 Sep 2026, a dated log of every product decision with its source, and a log of open questions."
-          }
+          { "name": "Architecture", "text": "16 decision records so far. Express stays at the edge, the API shares one response envelope, and stock changes are new rows, never edits in place." },
+          { "name": "Scope", "text": "On 2 Oct a review showed the product had drifted into a layout builder. On 3 Oct I pulled it back to the lot ledger and moved maps to version 2." },
+          { "name": "Users", "text": "None yet. My own business check flagged that no merchant has confirmed the problem, so it's in the decision log where I can't ignore it." }
+        ],
+        "notes": [],
+        "links": [
+          { "label": "Ask for a walkthrough by email", "href": "mailto:sagarcrcoc@gmail.com?subject=Ritulo%20walkthrough", "note": "private repo" },
+          { "label": "Lot timeline design", "href": "https://app.notion.com/p/Lot-timeline-3fcb0195dfa781fea098dba7242a8a40", "note": "Notion" }
+        ]
+      },
+      {
+        "id": "slimes",
+        "heading": "Slimes",
+        "meta": "Private · since Nov 2026",
+        "body": [
+          "The skills my agents run: 40 of them, chained in seven stages from planning a task to checking it before merge. Hooks check every edit. One refuses code while the task's spec has an open question, and one blocks edits to the answer key I signed."
+        ],
+        "items": [
+          { "name": "Planning", "text": "Write and question the spec, check the business case, weigh how far a design mistake would spread" },
+          { "name": "Building", "text": "Code rules for TypeScript, React, CSS and markup, and a backend engineer that learns only from proven lessons" },
+          { "name": "Reviewing", "text": "Reviews of markup, screens and claims. Writing and reviewing are separate skills, so no agent grades its own work" },
+          { "name": "Words", "text": "Site copy that invents nothing, SEO, and decision records a person reads in 30 seconds" }
         ],
         "notes": [
-          "The frontend is Next.js, React and SCSS modules. One pnpm check command is the definition of done, and a commit hook blocks secrets before they reach the repo."
+          "I test a skill blind before I trust it, against the same task run without it. My claim-checking skill scored 5 of 5, against 1 of 5 without it."
         ],
-        "stack": ["Node 24", "TypeScript 7", "Express 5", "Next.js 16", "React 19", "SCSS", "PostgreSQL", "Drizzle", "zod", "pino", "helmet", "pnpm", "Biome", "Oxlint", "knip", "secretlint", "husky"],
-        "codeNote": {
-          "text": "The repo is private. I can walk you through the ADRs and the decision log.",
-          "linkLabel": "Ask for a walkthrough →",
-          "linkHref": "mailto:sagarcrcoc@gmail.com?subject=Ritulo%20walkthrough"
-        },
-        "links": [
-          {
-            "label": "Lot timeline design",
-            "href": "https://app.notion.com/p/Lot-timeline-3fcb0195dfa781fea098dba7242a8a40",
-            "note": "Notion"
-          }
-        ]
+        "links": []
       },
       {
         "id": "setup",
         "heading": "The setup",
-        "meta": "Tools I use, plus Slimes, which I built",
-        "body": [
-          "These are the tools I use every day."
-        ],
+        "meta": "The tools I use every day",
+        "body": [],
         "items": [
-          {
-            "name": "Claude Code",
-            "text": "My main coding agent. I moved to it from Pi in September 2026. Different models get different jobs: a light one explores the codebase, a stronger one drafts plans, and a mid-tier one writes the code."
-          },
-          {
-            "name": "Claude Design",
-            "text": "Generates UI directions for me to choose between and refine."
-          },
-          {
-            "name": "firstmate",
-            "text": "An open-source agent supervisor. I run parallel AI coding agents through it, while schema, API design, review and every merge stay with me."
-          },
-          {
-            "name": "Excalidraw",
-            "text": "Where I sketch the structure of a problem before any code exists."
-          }
+          { "name": "Claude Code", "text": "My main coding agent. A light model explores the codebase, a stronger one drafts plans, and a mid-tier one writes the code." },
+          { "name": "firstmate", "text": "An open-source agent supervisor. It starts the agents and runs them in parallel." },
+          { "name": "Claude Design", "text": "Generates UI directions for me to choose between and refine." }
         ],
         "notes": [
-          "Some decisions never go to an agent, and the project's instructions say so. I decide what gets built next. I write every spec and get grilled on it before any code. I do code review and merging. And I keep one-way doors, meaning anything expensive to undo, like a database table, the API's shape, deleting data, security or a new package. Two-way doors go fast. Ritulo's design is frozen, but its new tables still wait for a spec.",
-          "Every handoff comes back with a receipt: the objective, what changed, what was verified, what wasn't, the risks and the approval needed. I review against the receipt instead of taking the agent's word that it's done.",
-          "When a mistake repeats, it moves down a ladder: first an explanation, then a checklist, a template, an automated check, and finally an enforced policy.",
-          "Slimes is the part I built on top, my private software factory. firstmate starts the agents, and Slimes is what they run. Its stations are hooks that check every edit. One refuses code while the task card has an open gap. One blocks edits to the answer key I signed. One refuses edits to .env files. When an agent stops, the project's check must pass before it hands off."
-        ]
-      },
-      {
-        "id": "skills-planning",
-        "heading": "Skills for planning and deciding",
-        "meta": "Private library · built from real project work",
-        "body": [
-          "40 skills in a private library, each with one narrow job. Agents load them while they work, and a skill only goes public after it has held up in real use."
+          "Some decisions never go to an agent. I decide what gets built next, write every spec, review and merge, and keep anything expensive to undo, like a database table or the API's shape.",
+          "Every handoff comes back with a receipt: what changed, what was verified, what wasn't, and the risks. I review against the receipt, not the agent's word."
         ],
-        "items": [
-          {
-            "name": "spec-driven",
-            "text": "Decides first whether a feature needs a spec at all. If it does, it works through spike, reference, spec, test plan and running order, and grills me at each step."
-          },
-          {
-            "name": "design-read",
-            "text": "Turns a finished UI design into behaviour notes, then groups the work into slices and dependencies before specs are written."
-          },
-          {
-            "name": "ticket",
-            "text": "Writes Gherkin tickets for epics, stories, tasks, bugs and reviews, starting with the behaviour and examples."
-          },
-          {
-            "name": "chifuyu",
-            "text": "An architecture reviewer. It checks a design for failure cases and weighs each change by its blast radius."
-          },
-          {
-            "name": "hunter-sung",
-            "text": "A business check. It asks whose problem this is, what we can drop, what the worst case is, and which number proves it worked."
-          },
-          {
-            "name": "koala",
-            "text": "Keeps the work to one task at a time and leaves decisions that need my judgment with me."
-          },
-          {
-            "name": "project-map",
-            "text": "Keeps each project's map of where information lives."
-          },
-          {
-            "name": "echo",
-            "text": "Leads any task. It closes open decisions and writes a brief before work starts, then has a fresh agent check the result at handoff."
-          },
-          {
-            "name": "plan-with-me",
-            "text": "A timed planning meeting that turns a topic or a new idea into a clear plan."
-          },
-          {
-            "name": "first-principles",
-            "text": "A short briefing before a task. It says why the task matters, what it changes, and the idea under it, told through a picture I already know."
-          },
-          {
-            "name": "first-look",
-            "text": "Takes a new idea to a running first look in two to three hours, with me at every fork. Then I keep it or drop it."
-          }
-        ],
-        "links": [
-          {
-            "label": "Spec-driven development",
-            "href": "https://app.notion.com/p/spec_driven_development-3fcb0195dfa781bfa33ceff40d4637cd",
-            "note": "Notion"
-          }
-        ]
-      },
-      {
-        "id": "skills-building",
-        "heading": "Skills for building",
-        "body": [],
-        "items": [
-          {
-            "name": "zippo",
-            "text": "A Ritulo backend engineer that starts as an intern and learns only from lessons proven in separate tasks."
-          },
-          {
-            "name": "clean-code",
-            "text": "145 code rules for TypeScript, Node and React. Where they clash with my own engineering rules, mine win."
-          },
-          {
-            "name": "ew-code",
-            "text": "Ritulo's own code rules in one skill. It replaced 19 separate rule files."
-          },
-          {
-            "name": "frontend-hero",
-            "text": "Frontend rules for Next.js, React and SCSS: thin routes, small client components, one state per component, and effects only for syncing."
-          },
-          {
-            "name": "css-hero",
-            "text": "Treats CSS as a set of layout algorithms. It makes the layout call itself and writes down why."
-          },
-          {
-            "name": "semantic-html",
-            "text": "Short markup rules, about 780 tokens, covering only the calls models get wrong when nobody tells them."
-          },
-          {
-            "name": "design-options-worker",
-            "text": "Makes four design options for a product's flow inside one locked look. I pick one, and a reviewer skill improves it."
-          }
-        ]
-      },
-      {
-        "id": "skills-reviewing",
-        "heading": "Skills for reviewing",
-        "body": [],
-        "items": [
-          {
-            "name": "semantic-html-review",
-            "text": "Reviews markup in a fresh context, apart from whoever wrote it. Every finding has a severity, a file and line, and a rule ID. It reports and never fixes."
-          },
-          {
-            "name": "ux-review",
-            "text": "Reviews a screen or flow against the project's own user and UX rules, and merges an interface check into one ranked report."
-          },
-          {
-            "name": "claim-check",
-            "text": "Checks UX and psychology claims before anyone builds on them, and labels each one by how strong its evidence is."
-          },
-          {
-            "name": "ethics-gate",
-            "text": "Gives Pass, Flag or Block to any tactic that could push users, like countdowns, \"was\" prices or hard-to-cancel subscriptions, with the honest version each time."
-          }
-        ]
-      },
-      {
-        "id": "skills-words",
-        "heading": "Skills for words and career",
-        "body": [],
-        "items": [
-          {
-            "name": "copywriting",
-            "text": "Writes and checks website copy that persuades honestly. It builds a facts sheet first, so nothing gets invented."
-          },
-          {
-            "name": "seo",
-            "text": "SEO for one marketing page: keywords, title and meta description, a check before launch, and reading the results after."
-          },
-          {
-            "name": "build-resume",
-            "text": "Builds an ATS-focused resume and LinkedIn profile from real job posts without inventing metrics."
-          },
-          {
-            "name": "prompt-coach",
-            "text": "Helps improve a prompt by showing how its wording could steer an agent toward the wrong work."
-          },
-          {
-            "name": "bug-report-walkthrough",
-            "text": "Builds a reproducible bug report one section at a time, then assembles it into a prompt."
-          },
-          {
-            "name": "record-writer",
-            "text": "Writes decision records a person reads in 30 seconds. It weighs the decision before it writes."
-          },
-          {
-            "name": "write-like-koala",
-            "text": "Writes plain text with no AI filler, as a short fable or as a letter shaped like Amazon's shareholder letters. A planning version asks what the piece is for first."
-          }
-        ]
-      },
-      {
-        "id": "skills-proof",
-        "heading": "How a skill earns its place",
-        "body": [],
-        "notes": [
-          "I test a skill blind before I trust it, against the same task run without it. claim-check scored 5 of 5 with the skill and 1 of 5 without. ethics-gate scored 3 of 3 against 0 of 3.",
-          "Writing and reviewing are separate skills. semantic-html writes markup and semantic-html-review checks it in a fresh context, so no agent grades its own work.",
-          "Skills hand work to each other instead of copying rules. copywriting sends claims to claim-check and pressure tactics to ethics-gate, and spec-driven asks chifuyu for the blast radius of a plan.",
-          "clean-code is split by topic, so an agent loads only the rules a task needs. A naming-only task went from about 7,400 tokens to about 2,200.",
-          "A weekly backpass proposes revisions from real sessions. Each change needs evidence from at least two separate sessions and arrives in a pull request for me to review."
-        ]
+        "links": []
       }
     ]
   },
+  "notYetProven": {
+    "heading": "Not yet proven",
+    "items": [
+      { "claim": "Iruka in customers' hands", "reason": "it stopped in January 2026, before launch" },
+      { "claim": "Ritulo users", "reason": "none yet, and no merchant has confirmed the problem" },
+      { "claim": "Measured traffic", "reason": "the 20% rise is what the site's owner reports" }
+    ]
+  },
+  "references": {
+    "heading": "Who can vouch, at Programiz",
+    "closing": "All five agreed to be named here. Each name links to their LinkedIn.",
+    "people": [
+      { "name": "Sanjeev Kumar Pandit", "initials": "SP", "role": "Principal Engineer", "linkedinUrl": "https://www.linkedin.com/in/sanjeevkpandit/" },
+      { "name": "Ranjit Bhatta", "initials": "RB", "role": "Founder", "linkedinUrl": "https://www.linkedin.com/in/ranjit-bhatta/" },
+      { "name": "Raman Koju", "initials": "RK", "role": "Project Manager", "linkedinUrl": "https://www.linkedin.com/in/raman-koju-89822622a/" },
+      { "name": "Abidit Shrestha", "initials": "AS", "role": "Full Stack Engineer", "linkedinUrl": "https://www.linkedin.com/in/abidit-shrestha-ba6707206/" },
+      { "name": "Shirish Shikhrakar", "initials": "SS", "role": "Chief Creative Officer", "linkedinUrl": "https://www.linkedin.com/in/sshikhrakar/" }
+    ]
+  },
   "education": {
-    "label": "EDUCATION",
+    "heading": "Education",
     "entries": [
       {
         "institution": "Victorian Institute of Technology",
-        "location": "Melbourne, Australia",
-        "period": "Feb 2024 – Jul 2026",
         "degree": "Master of Information Technology and Systems, Software Engineering",
+        "place": "Melbourne",
+        "finished": "Jul 2026",
         "url": "https://vit.edu.au/mits/mits-software-engineering"
       },
       {
         "institution": "Softwarica College of IT and E-commerce",
-        "location": "Kathmandu, Nepal",
-        "period": "Nov 2018 – Oct 2021",
         "degree": "BSc (Hons) Software Engineering",
+        "place": "Kathmandu",
+        "finished": "Oct 2021",
         "url": "https://softwarica.edu.np/courses/bsc-hons-software-engineering"
       }
     ]
   },
-  "references": {
-    "label": "REFERENCES",
-    "heading": "People I worked with at Programiz",
-    "people": [
-      {
-        "name": "Sanjeev Kumar Pandit",
-        "role": "Principal Engineer",
-        "company": "Programiz",
-        "linkedinUrl": "https://www.linkedin.com/in/sanjeevkpandit/"
-      },
-      {
-        "name": "Ranjit Bhatta",
-        "role": "Founder",
-        "company": "Programiz",
-        "linkedinUrl": "https://www.linkedin.com/in/ranjit-bhatta/"
-      },
-      {
-        "name": "Raman Koju",
-        "role": "Project Manager",
-        "company": "Programiz",
-        "linkedinUrl": "https://www.linkedin.com/in/raman-koju-89822622a/"
-      },
-      {
-        "name": "Abidit Shrestha",
-        "role": "Full Stack Engineer",
-        "company": "Programiz",
-        "linkedinUrl": "https://www.linkedin.com/in/abidit-shrestha-ba6707206/"
-      },
-      {
-        "name": "Shirish Shikhrakar",
-        "role": "Chief Creative Officer",
-        "company": "Programiz",
-        "linkedinUrl": "https://www.linkedin.com/in/sshikhrakar/"
-      }
-    ],
-    "closing": "All five agreed to be named here and know my work at Programiz well."
-  },
-  "cta": {
-    "label": "WHAT'S NEXT",
-    "heading": "Hiring? Get in touch.",
-    "body": [
-      "I'm looking for full-time engineering roles or contract work, and I'm open to collaborations. I'm based in Melbourne and happy to work remotely with teams anywhere.",
-      "I reply to every message."
-    ],
+  "contact": {
     "email": "sagarcrcoc@gmail.com",
-    "cvHref": "/Sagar_Mishra_Full_Stack_Engineer_Resume_Final.pdf",
+    "copyLabel": "Copy email",
+    "copiedLabel": "Copied",
+    "copiedAnnouncement": "Email address copied",
+    "reassurance": "No form. I reply to every message.",
+    "card": {
+      "heading": "Hiring for this?",
+      "terms": "Full-time, contract or collaboration · Melbourne or remote",
+      "label": "Contact",
+      "rows": [
+        { "term": "Work rights", "value": "Full, visa 485 to Oct 2028" },
+        { "term": "Based", "value": "Melbourne, VIC" }
+      ],
+      "resumeTerm": "Resume",
+      "resumeLabel": "One page, PDF"
+    },
+    "dock": {
+      "label": "Contact shortcut",
+      "title": "Full work rights",
+      "note": "I reply to every message"
+    },
+    "section": {
+      "heading": "Hiring? Get in touch.",
+      "body": "I'm looking for full-time engineering roles or contract work, and I'm open to collaborations. I'm based in Melbourne and happy to work remotely with teams anywhere.",
+      "emailPrefix": "Or write to",
+      "resumeLabel": "Resume, one page (PDF)",
+      "resumeHref": "/Sagar_Mishra_Full_Stack_Engineer_Resume_Final.pdf"
+    }
+  },
+  "footer": {
+    "linksLabel": "Elsewhere",
     "links": [
       { "label": "LinkedIn", "href": "https://www.linkedin.com/in/sagar-mishra-a3455121b/" },
       { "label": "GitHub", "href": "https://github.com/sagarmsraozil" },

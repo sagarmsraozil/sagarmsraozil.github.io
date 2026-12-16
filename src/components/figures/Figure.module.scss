@@ -1,0 +1,85 @@
+// Fills and strokes for the drawn figures. The figures are where the colour lives.
+.figure {
+  width: 100%;
+  height: 100%;
+}
+
+.boxWash {
+  background: var(--figure-wash);
+}
+
+.boxWashWarm {
+  background: var(--figure-wash-warm);
+}
+
+.boxWashCool {
+  background: var(--figure-wash-cool);
+}
+
+.text {
+  font-family: var(--font-sans);
+}
+
+.toneInk {
+  fill: var(--ink);
+}
+
+.toneMuted {
+  fill: var(--ink-muted);
+}
+
+.tonePaper {
+  fill: var(--surface-page);
+}
+
+.wash {
+  fill: var(--figure-wash);
+}
+
+.washWarm {
+  fill: var(--figure-wash-warm);
+}
+
+.washCool {
+  fill: var(--figure-wash-cool);
+}
+
+.primary {
+  fill: var(--figure-primary);
+}
+
+.primaryLine {
+  stroke: var(--figure-primary);
+}
+
+.highlight {
+  fill: var(--figure-highlight);
+}
+
+.cool {
+  fill: var(--figure-cool);
+}
+
+.coolLine {
+  stroke: var(--figure-cool);
+}
+
+.ink {
+  fill: var(--ink);
+}
+
+.inkLine {
+  stroke: var(--ink);
+}
+
+.paper {
+  fill: var(--surface-page);
+}
+
+.faintLine {
+  stroke: var(--ink-faint);
+}
+
+.hairline {
+  fill: var(--hairline);
+}
