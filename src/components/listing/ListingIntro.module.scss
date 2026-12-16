@@ -1,0 +1,38 @@
+@use "../../styles/type";
+
+// Flex row: the photo keeps its size, the text takes the rest.
+.host {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.photo {
+  flex: none;
+  width: var(--avatar-large);
+  height: var(--avatar-large);
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.name {
+  @include type.style(label);
+}
+
+.career {
+  @include type.style(small);
+  color: var(--ink-muted);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-md);
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.paragraph {
+  max-width: var(--reading-max);
+}

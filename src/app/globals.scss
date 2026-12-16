@@ -1,137 +1,170 @@
+@use "../styles/type";
+
+// Tokens are named by job. DESIGN.md says when to use each one.
+// A grey frame: the figures bring the colour, and the one accent is the email action.
 :root {
   color-scheme: light;
 
-  /* Starbucks-derived system — DESIGN.md is the upstream reference,
-     04-design-system.md is how this site adapts it. */
+  // surfaces
+  --surface-page: #fff;
+  --surface-muted: #f4f3f1;
+  --surface-muted-hover: #ebe9e6;
+  --surface-band: #f8f7f5;
 
-  /* surfaces — warm cream canvas, white cards */
-  --canvas: #f2f0eb;
-  --canvas-ceramic: #edebe9;
-  --surface: #ffffff;
-  --surface-cool: #f9f9f9;
+  // text and lines
+  --ink: #1f1f1f;
+  --ink-muted: #636363; // 5.9:1 on white
+  --ink-faint: #858585; // icons and dots only, never text (3.7:1)
+  --hairline: #e0dedb;
+  --selection: #f6d9d1;
+  --backdrop: rgba(0, 0, 0, 0.5);
 
-  /* the four greens, each with one job */
-  --green-starbucks: #006241; /* headings that name a thing */
-  --green-accent: #00754a; /* CTAs, links, focus */
-  --green-house: #1e3932; /* dark feature band + footer */
-  --green-uplift: #2b5148; /* hover surface on dark bands */
-  --green-light: #d4e9e2; /* tag and avatar fills, selection */
+  // actions
+  --action-fill: #b4361c; // the email action, and nothing else
+  --action-fill-hover: #9e2f18;
+  --action-ink: #fff;
+  --step-fill: #1f1f1f; // the chosen filter chip
+  --step-ink: #fff;
 
-  /* gold is ceremony, not decoration — "the product I built", warm nodes */
-  --gold: #cba258;
-  --gold-light: #dfc49d;
-  --gold-lightest: #faf6ee;
+  // figures
+  --figure-primary: #2f6f5e;
+  --figure-highlight: #c98a2b;
+  --figure-cool: #3d5a99;
+  --figure-wash: #eef3f0;
+  --figure-wash-warm: #f3efe6;
+  --figure-wash-cool: #eef0f6;
 
-  /* text — never pure black on the warm canvas */
-  --text: rgba(0, 0, 0, 0.87);
-  --text-soft: rgba(0, 0, 0, 0.58);
-  --text-on-dark: #ffffff;
-  --text-on-dark-soft: rgba(255, 255, 255, 0.7);
-
-  /* rules */
-  --rule: rgba(0, 0, 0, 0.1);
-  --rule-strong: #d6dbde;
-  --rule-on-dark: rgba(255, 255, 255, 0.2);
-
-  /* ambient background — read by the constellation renderer at runtime */
-  --constellation-ink: var(--green-starbucks);
-  --constellation-warm: var(--gold);
-
-  /* radii */
-  --radius-input: 4px;
+  // radius by role
+  --radius-figure: 20px;
   --radius-card: 12px;
-  --radius-pill: 50px;
+  --radius-button: 8px;
+  --radius-pill: 999px;
+  --radius-focus: 4px;
 
-  /* elevation — 2-3 stacked low-alpha shadows, never one heavy one */
-  --shadow-card: 0 0 0.5px rgba(0, 0, 0, 0.14), 0 1px 1px rgba(0, 0, 0, 0.24);
-  --shadow-nav: 0 1px 3px rgba(0, 0, 0, 0.1), 0 2px 2px rgba(0, 0, 0, 0.06), 0 0 2px rgba(0, 0, 0, 0.07);
-  --shadow-float: 0 0 6px rgba(0, 0, 0, 0.24), 0 8px 12px rgba(0, 0, 0, 0.14);
+  // the only shadow: the floating contact card
+  --shadow-float: 0 6px 16px rgba(0, 0, 0, 0.12);
 
-  /* motion */
-  --press-scale: 0.95;
-  --duration-button: 0.2s;
+  // space
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 80px;
+  --edge: clamp(16px, 4vw, 48px);
 
-  /* type — Manrope stands in for the proprietary SoDoSans */
-  --font-body: var(--font-manrope), 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --tracking: -0.01em;
-  --tracking-caps: 0.1em;
-  --tracking-caps-loose: 0.15em;
+  // sizes
+  --page-max: 1120px;
+  --aside-width: 340px;
+  --reading-max: 31rem; // about 70 characters of Geist at 16px (65ch held 87)
+  --control-height: 48px;
+  --control-height-compact: 40px;
+  --control-height-quiet: 44px;
+  --avatar-small: 32px;
+  --avatar-medium: 40px;
+  --avatar-large: 56px;
+  --icon-size: 24px;
+  --dot-size: 8px;
+  --focus-ring-width: 2px;
+  --gallery-row-height: clamp(150px, 17vw, 220px);
+  --listing-gap: clamp(40px, 5vw, 96px);
+  --line-name-width: 7.5rem;
+  --dialog-width-max: 960px;
+  --dialog-height-max: 1100px;
 
-  /* layout */
-  --section-padding: 64px;
-  --section-padding-mobile: 48px;
-  --gutter: 40px;
-  --gutter-mobile: 16px;
-  --max-width-reading: 720px;
-  --max-width-hero: 900px;
-  --header-height: 72px;
+  // layers
+  --layer-dock: 10;
+  --layer-skip-link: 20;
+
+  // motion
+  --duration-quick: 200ms;
+  --duration-figure: 300ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  // type
+  --font-sans: var(--font-geist), system-ui, sans-serif;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+*:not(dialog) {
   margin: 0;
-  padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--header-height);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--canvas);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.5;
-  letter-spacing: var(--tracking);
+  background: var(--surface-page);
+  font-family: var(--font-sans);
+  @include type.style(body);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  letter-spacing: inherit;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
+  text-underline-offset: 3px;
 }
 
 ::selection {
-  background-color: var(--green-light);
-  color: var(--green-house);
-}
-
-/* ConstellationBackground sits fixed at z-index: 0. A positioned z-index:0
- * element paints AFTER non-positioned in-flow content, so main needs its own
- * layer to stay on top. Header already has z-index: 100. */
-main {
-  position: relative;
-  z-index: 1;
+  background: var(--selection);
 }
 
 :focus-visible {
-  outline: 2px solid var(--green-accent);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width) solid var(--ink);
+  outline-offset: 3px;
+  border-radius: var(--radius-focus);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+// The page under an open modal dialog doesn't scroll.
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }

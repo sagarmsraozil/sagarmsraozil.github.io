@@ -1,145 +1,33 @@
-import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
-import { ConstellationBackground } from "@/components/ambient/ConstellationBackground";
-import "./globals.scss";
+import type { Viewport } from 'next'
+import type { ReactNode } from 'react'
+import { geist } from '@/styles/fonts'
+import { HOME_PAGE_META_DATA, PERSON_SCHEMA, WEBSITE_SCHEMA, toJsonLd } from '@/consts/siteConsts'
+import './globals.scss'
 
-const SITE_URL = "https://sagarmsraozil.github.io";
-
-// Open-source stand-in for Starbucks' proprietary SoDoSans (see DESIGN.md).
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const SITE_TITLE = "Sagar Mishra | Full-Stack Engineer";
-
-const SITE_DESCRIPTION =
-  "Full-stack engineer in Melbourne. Two years at Programiz (100,000+ paid learners), then led four engineers at Jobss.ai and a team of three on a Next.js site. React, Next.js, Node.js, TypeScript, PostgreSQL, Laravel. Full work rights (visa 485).";
-
-export const metadata: Metadata = {
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  keywords: [
-    "Sagar Mishra",
-    "full-stack engineer Melbourne",
-    "software engineer Melbourne",
-    "React developer Melbourne",
-    "Next.js developer",
-    "Node.js engineer",
-    "Laravel developer",
-    "Django developer",
-    "hire software engineer Melbourne",
-    "Programiz Pro engineer",
-  ],
-  authors: [{ name: "Sagar Mishra", url: SITE_URL }],
-  robots: { index: true, follow: true },
-  alternates: { canonical: SITE_URL },
-  openGraph: {
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    type: "website",
-    url: SITE_URL,
-    siteName: "Sagar Mishra",
-    locale: "en_AU",
-    images: [
-      {
-        url: `${SITE_URL}/sagar.jpeg`,
-        alt: "Sagar Mishra",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    creator: "@SagarMi31569172",
-    images: [`${SITE_URL}/sagar.jpeg`],
-  },
-};
+export const metadata = HOME_PAGE_META_DATA
 
 export const viewport: Viewport = {
-  colorScheme: "light",
-  themeColor: "#f2f0eb",
-};
+  colorScheme: 'light',
+  themeColor: '#ffffff',
+}
 
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Sagar Mishra",
-  jobTitle: "Full-Stack Engineer",
-  email: "sagarcrcoc@gmail.com",
-  telephone: "+61424308228",
-  url: SITE_URL,
-  image: `${SITE_URL}/sagar.jpeg`,
-  sameAs: [
-    "https://www.linkedin.com/in/sagar-mishra-a3455121b/",
-    "https://github.com/sagarmsraozil",
-    "https://x.com/SagarMi31569172",
-  ],
-  knowsAbout: [
-    "React",
-    "Next.js",
-    "Node.js",
-    "TypeScript",
-    "PostgreSQL",
-    "Laravel",
-    "Django",
-    "Full-stack Engineering",
-    "Software Architecture",
-  ],
-  alumniOf: [
-    {
-      "@type": "CollegeOrUniversity",
-      name: "Victorian Institute of Technology",
-      url: "https://vit.edu.au",
-    },
-    {
-      "@type": "CollegeOrUniversity",
-      name: "Softwarica College of IT and E-commerce",
-      url: "https://softwarica.edu.np",
-    },
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Melbourne",
-    addressCountry: "AU",
-  },
-};
+const personJsonLd = toJsonLd(PERSON_SCHEMA)
+const websiteJsonLd = toJsonLd(WEBSITE_SCHEMA)
 
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Sagar Mishra",
-  url: SITE_URL,
-  description:
-    "Personal website of Sagar Mishra, full-stack engineer based in Melbourne.",
-};
+interface RootLayoutPropsInterface {
+  readonly children: ReactNode
+}
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout(props: RootLayoutPropsInterface) {
+  const { children } = props
+
   return (
-    <html
-      lang="en"
-      className={manrope.variable}
-    >
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-      </head>
-      <body suppressHydrationWarning>
-        <ConstellationBackground />
+    <html lang="en-AU" className={geist.variable}>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: websiteJsonLd }} />
         {children}
       </body>
     </html>
-  );
+  )
 }

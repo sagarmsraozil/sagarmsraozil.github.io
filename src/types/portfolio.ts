@@ -1,220 +1,185 @@
-export interface NavLink {
-  label: string
-  href: string
-  newTab?: boolean
-  download?: boolean
+/** The drawn figures. Each one is SVG geometry built from a recorded fact. */
+export type FigureName = 'ledger' | 'paddle' | 'pullRequests' | 'slimes' | 'roles' | 'search'
+
+/** The line icons beside each "What I bring" row. */
+export type BringIconName = 'lock' | 'card' | 'roles' | 'branch' | 'stages' | 'check'
+
+/** A work card's tag, and the chip that filters by it. */
+export type WorkTag = 'money' | 'agents' | 'lead'
+export type WorkFilterId = 'all' | WorkTag
+
+/** live: in production or in use. stopped: ended before launch. preLaunch: built, no users yet. */
+export type WorkStatusKind = 'live' | 'stopped' | 'preLaunch'
+
+export interface Link {
+  readonly label: string
+  readonly href: string
+  readonly note?: string
 }
 
-export interface NavData {
-  name: string
-  links: NavLink[]
+export interface NamedLine {
+  readonly name: string
+  readonly text: string
 }
 
-export interface ContactLink {
-  label: string
-  href: string
-}
-
-export interface HeaderCTA {
-  label: string
-  href: string
-}
-
-export interface HeaderContact {
-  location: string
-  phone: string
-  phoneHref: string
-  email: string
-  links: ContactLink[]
+export interface ResumeData {
+  readonly label: string
+  readonly href: string
+  readonly dialogTitle: string
+  readonly downloadLabel: string
+  readonly closeLabel: string
+  readonly frameTitle: string
 }
 
 export interface HeaderData {
-  name: string
-  title: string
-  titleStack: string
-  photoSrc: string
-  photoAlt: string
-  workRights: string
-  contact: HeaderContact
-  ctaPrimary: HeaderCTA
-  ctaSecondary: HeaderCTA
+  readonly name: string
+  readonly photoSrc: string
+  readonly navLabel: string
+  readonly links: readonly Link[]
+  readonly resume: ResumeData
 }
 
-export interface Language {
-  name: string
-  level: string
+export interface ListingData {
+  readonly galleryLabel: string
+  readonly gallery: readonly FigureName[]
+  readonly title: string
+  readonly facts: readonly string[]
+  readonly name: string
+  readonly photoSrc: string
+  readonly career: string
+  readonly intro: readonly string[]
 }
 
-export interface SummaryData {
-  label: string
-  heading: string
-  body: string[]
-  languages: Language[]
+export interface BringItem {
+  readonly icon: BringIconName
+  readonly title: string
+  readonly detail: string
 }
 
-export interface ResourceLinkData {
-  label: string
-  href: string
-  note?: string
-  kind?: 'site' | 'repo'
+export interface BringData {
+  readonly heading: string
+  readonly items: readonly BringItem[]
 }
 
-export interface CodeNote {
-  text: string
-  linkLabel?: string
-  linkHref?: string
+export interface WorkFilter {
+  readonly id: WorkFilterId
+  readonly label: string
 }
 
-export interface ExperienceEntry {
-  id: string
-  company: string
-  product: string
-  role: string
-  period: string
-  location: string
-  tags: string[]
-  bullets: string[]
-  stack?: string[]
-  links?: ResourceLinkData[]
+export interface WorkCardData {
+  readonly id: string
+  readonly figure: FigureName
+  readonly title: string
+  readonly where: string
+  readonly total: string
+  readonly status: { readonly kind: WorkStatusKind; readonly label: string }
+  readonly tags: readonly WorkTag[]
+  readonly bullets: readonly string[]
+  readonly stack: readonly string[]
+  readonly links: readonly Link[]
 }
 
-export interface ExperienceData {
-  label: string
-  heading: string
-  entries: ExperienceEntry[]
+export interface WorkData {
+  readonly heading: string
+  readonly intro: string
+  readonly filterLabel: string
+  /** Read out after a chip is pressed. {shown} and {total} are filled in. */
+  readonly resultsLabel: string
+  readonly filters: readonly WorkFilter[]
+  readonly detailsLabel: string
+  readonly cards: readonly WorkCardData[]
 }
 
-export interface ProjectEntry {
-  id: string
-  name: string
-  description: string
-  period: string
-  tags: string[]
-  bullets: string[]
-  stack: string[]
-  links?: ResourceLinkData[]
-  codeNote?: CodeNote
+export interface AgentBlock {
+  readonly id: string
+  readonly heading: string
+  readonly meta: string
+  readonly body: readonly string[]
+  readonly items: readonly NamedLine[]
+  readonly notes: readonly string[]
+  readonly links: readonly Link[]
 }
 
-export interface EarlierProject {
-  id: string
-  name: string
-  period: string
-  tags: string[]
-  summary: string
-  stack: string[]
-  links?: ResourceLinkData[]
+export interface AgentsData {
+  readonly heading: string
+  readonly intro: string
+  readonly blocks: readonly AgentBlock[]
 }
 
-export interface ProjectsData {
-  label: string
-  heading: string
-  entries: ProjectEntry[]
-  earlierLabel: string
-  earlier: EarlierProject[]
-}
-
-/** A bold name followed by a plain-text explanation, e.g. a tool or a skill. */
-export interface NamedLine {
-  name: string
-  text: string
-}
-
-/** One sub-block of the agentic engineering section: prose, then named lines, then closing notes. */
-export interface AiEngineeringBlock {
-  id: string
-  heading: string
-  meta?: string
-  body: string[]
-  items?: NamedLine[]
-  notes?: string[]
-  stack?: string[]
-  links?: ResourceLinkData[]
-  codeNote?: CodeNote
-}
-
-export interface AiEngineeringData {
-  label: string
-  heading: string
-  intro: string[]
-  blocks: AiEngineeringBlock[]
-}
-
-export interface EducationEntry {
-  institution: string
-  location: string
-  period: string
-  degree: string
-  url: string
-}
-
-export interface EducationData {
-  label: string
-  entries: EducationEntry[]
-}
-
-export interface SkillCategory {
-  name: string
-  items: string[]
-}
-
-export interface SkillsData {
-  label: string
-  categories: SkillCategory[]
+export interface NotYetProvenData {
+  readonly heading: string
+  readonly items: readonly { readonly claim: string; readonly reason: string }[]
 }
 
 export interface ReferencePerson {
-  name: string
-  role: string
-  company: string
-  linkedinUrl: string
+  readonly name: string
+  readonly initials: string
+  readonly role: string
+  readonly linkedinUrl: string
 }
 
 export interface ReferencesData {
-  label: string
-  heading: string
-  people: ReferencePerson[]
-  closing: string
+  readonly heading: string
+  readonly closing: string
+  readonly people: readonly ReferencePerson[]
 }
 
-export interface CTALink {
-  label: string
-  href: string
+export interface EducationEntry {
+  readonly institution: string
+  readonly degree: string
+  readonly place: string
+  readonly finished: string
+  readonly url: string
 }
 
-export interface CTAData {
-  label: string
-  heading: string
-  body: string[]
-  email: string
-  cvHref: string
-  links: CTALink[]
-  copyright: string
+export interface EducationData {
+  readonly heading: string
+  readonly entries: readonly EducationEntry[]
 }
 
-export interface MetaData {
-  title: string
-  description: string
-  phone: string
-  location: string
-  workRights: string
-  social: {
-    linkedin: string
-    github: string
-    x: string
+export interface ContactData {
+  readonly email: string
+  readonly copyLabel: string
+  readonly copiedLabel: string
+  readonly copiedAnnouncement: string
+  readonly reassurance: string
+  readonly card: {
+    readonly heading: string
+    readonly terms: string
+    readonly label: string
+    readonly rows: readonly { readonly term: string; readonly value: string }[]
+    readonly resumeTerm: string
+    readonly resumeLabel: string
+  }
+  readonly dock: {
+    readonly label: string
+    readonly title: string
+    readonly note: string
+  }
+  readonly section: {
+    readonly heading: string
+    readonly body: string
+    readonly emailPrefix: string
+    readonly resumeLabel: string
+    readonly resumeHref: string
   }
 }
 
+export interface FooterData {
+  readonly linksLabel: string
+  readonly links: readonly Link[]
+  readonly copyright: string
+}
+
 export interface PortfolioData {
-  meta: MetaData
-  navigation: NavData
-  header: HeaderData
-  summary: SummaryData
-  skills: SkillsData
-  experience: ExperienceData
-  projects: ProjectsData
-  aiEngineering: AiEngineeringData
-  education: EducationData
-  references: ReferencesData
-  cta: CTAData
+  readonly header: HeaderData
+  readonly listing: ListingData
+  readonly bring: BringData
+  readonly work: WorkData
+  readonly agents: AgentsData
+  readonly notYetProven: NotYetProvenData
+  readonly references: ReferencesData
+  readonly education: EducationData
+  readonly contact: ContactData
+  readonly footer: FooterData
 }

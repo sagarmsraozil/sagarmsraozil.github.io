@@ -1,0 +1,26 @@
+// Breakpoints, mobile first: mq(name) adds styles from that width up.
+// CSS variables can't go in a media query, so the widths live here.
+@use "sass:map";
+
+$widths: (
+  // the docked contact bar gives way to the full-width contact section
+  phone-wide: 481px,
+  // work cards go two to a row
+  cards: 601px,
+  // the docked contact bar hides
+  tablet: 769px,
+  // the section links show in the header
+  nav: 821px,
+  // the listing splits into content and the sticky contact card
+  desktop: 1041px,
+);
+
+@mixin mq($name) {
+  @if not map.has-key($widths, $name) {
+    @error "Unknown breakpoint `#{$name}`. Use one of: #{map.keys($widths)}.";
+  }
+
+  @media (min-width: map.get($widths, $name)) {
+    @content;
+  }
+}

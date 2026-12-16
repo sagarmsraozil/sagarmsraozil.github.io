@@ -1,0 +1,36 @@
+@use "../../styles/breakpoints" as bp;
+@use "../../styles/type";
+
+.section {
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.heading {
+  @include type.style(heading);
+}
+
+.intro {
+  max-width: var(--reading-max);
+  margin-block: var(--space-xs) var(--space-md);
+  color: var(--ink-muted);
+}
+
+// Grid: one column on a phone, two equal columns from the cards width.
+// Rows size to their tallest card; align start so an open card doesn't stretch its neighbour.
+.grid {
+  display: grid;
+  gap: var(--space-xl) var(--space-lg);
+  align-items: start;
+
+  @include bp.mq(cards) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// WorkFilter sets data-filter on the wrapper; a card without that tag hides.
+[data-filter="money"] .gridItem:not([data-tags~="money"]),
+[data-filter="agents"] .gridItem:not([data-tags~="agents"]),
+[data-filter="lead"] .gridItem:not([data-tags~="lead"]) {
+  display: none;
+}

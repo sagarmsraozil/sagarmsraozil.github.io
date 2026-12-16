@@ -1,0 +1,21 @@
+@use "../../styles/type";
+
+.section {
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.heading {
+  @include type.style(heading);
+}
+
+.intro {
+  max-width: var(--reading-max);
+  margin-top: var(--space-xs);
+}
+
+.blocks {
+  display: grid;
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+}

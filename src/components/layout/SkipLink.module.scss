@@ -1,0 +1,18 @@
+@use "../../styles/type";
+
+// Off screen until it takes focus, then the first thing on the page.
+.skipLink {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  z-index: var(--layer-skip-link);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-page);
+  @include type.style(label);
+  color: var(--ink);
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}

@@ -1,0 +1,35 @@
+@use "../../styles/type";
+
+.section {
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.heading {
+  margin-bottom: var(--space-md);
+  @include type.style(heading);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: var(--reading-max);
+}
+
+// Flex row: the icon keeps its size, the sentence wraps beside it.
+.item {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+}
+
+.icon {
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  color: var(--ink-faint);
+}
+
+.claim {
+  color: var(--ink-muted);
+}

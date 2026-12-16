@@ -1,0 +1,43 @@
+@use "../../styles/a11y";
+@use "../../styles/type";
+
+// Flex row that wraps: on a phone the four chips take two lines instead of scrolling sideways.
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-lg);
+}
+
+.chip {
+  flex: none;
+  min-height: var(--control-height-compact);
+  padding-inline: var(--space-md);
+  background: var(--surface-page);
+  @include type.style(small-strong);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    background: var(--step-fill);
+    color: var(--step-ink);
+    border-color: var(--step-fill);
+  }
+
+  @media (hover: hover) {
+    &[aria-pressed="false"]:hover {
+      border-color: var(--ink);
+    }
+  }
+
+  // Touch: a 44px target.
+  @media (pointer: coarse) {
+    min-height: var(--control-height-quiet);
+  }
+}
+
+.status {
+  @include a11y.visually-hidden;
+}

@@ -1,0 +1,60 @@
+@use "../../styles/breakpoints" as bp;
+@use "../../styles/type";
+
+// Below the desktop width the card hides: the docked bar and the contact section carry it.
+// From desktop up it sits in the listing's right column and sticks while the page scrolls.
+.card {
+  display: none;
+
+  @include bp.mq(desktop) {
+    display: grid;
+    gap: var(--space-xs);
+    position: sticky;
+    top: var(--space-lg);
+    margin-top: var(--space-xl);
+    padding: var(--space-lg);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-float);
+  }
+}
+
+.heading {
+  @include type.style(heading);
+}
+
+.terms {
+  margin-bottom: var(--space-xs);
+  @include type.style(small);
+  color: var(--ink-muted);
+}
+
+.reassurance {
+  @include type.style(small);
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.rows {
+  margin-top: var(--space-xs);
+  border-top: 1px solid var(--hairline);
+}
+
+// Flex row: the term on the left, the value pushed right.
+.row {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: space-between;
+  padding-block: var(--space-sm);
+  @include type.style(small);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.term {
+  color: var(--ink-muted);
+}
+
+.value {
+  font-weight: 500;
+  text-align: right;
+}

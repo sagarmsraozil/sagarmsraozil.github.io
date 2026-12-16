@@ -1,170 +1,60 @@
-@use '../../styles/mixins' as *;
+@use "../../styles/breakpoints" as bp;
+@use "../../styles/type";
 
+// Flex row: the name on the left, the resume button pushed right. The links sit between
+// them from the nav width up; below it they hide and the page scrolls on its own.
 .header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.headerScrolled {
-  background-color: var(--surface);
-  box-shadow: var(--shadow-nav);
-}
-
-.headerInner {
-  max-width: calc(var(--max-width-hero) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-  height: var(--header-height);
   display: flex;
+  gap: var(--space-md);
   align-items: center;
   justify-content: space-between;
+  padding: var(--space-md) var(--edge);
+  border-bottom: 1px solid var(--hairline);
 }
 
-.headerBrand {
-  font-weight: 800;
-  font-size: 17px;
-  color: var(--green-house);
-  flex-shrink: 0;
-}
-
-.headerNav {
+.brand {
   display: flex;
-  gap: 24px;
+  gap: var(--space-sm);
   align-items: center;
-}
-
-.headerNavLink {
+  min-height: var(--control-height-quiet);
+  @include type.style(label);
   font-weight: 600;
-  font-size: 14px;
-  color: var(--text);
-  transition: color var(--duration-button) ease;
-
-  &:hover {
-    color: var(--green-accent);
-  }
+  text-decoration: none;
 }
 
-.headerNavLinkCv {
-  @include pill(small);
-  @include pill-outlined;
+.photo {
+  flex: none;
+  width: var(--avatar-small);
+  height: var(--avatar-small);
+  object-fit: cover;
+  border-radius: 50%;
 }
 
-.headerMobileNavLinkCv {
-  font-weight: 700;
-  color: var(--green-accent);
-}
-
-.headerMenuToggle {
+.nav {
   display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-  margin: -8px;
-  width: 44px;
-  height: 44px;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
 
-.headerMenuIcon {
-  display: block;
-  width: 22px;
-  height: 2px;
-  border-radius: 1px;
-  background-color: var(--text);
-  position: relative;
-  transition: background-color 0.2s ease;
-
-  &::before,
-  &::after {
-    content: '';
+  @include bp.mq(nav) {
     display: block;
-    width: 22px;
-    height: 2px;
-    border-radius: 1px;
-    background-color: var(--text);
-    position: absolute;
-    left: 0;
-    transition: transform 0.2s ease, top 0.2s ease;
-  }
-
-  &::before {
-    top: -7px;
-  }
-
-  &::after {
-    top: 7px;
   }
 }
 
-.headerMenuIconOpen {
-  background-color: transparent;
-
-  &::before {
-    top: 0;
-    transform: rotate(45deg);
-  }
-
-  &::after {
-    top: 0;
-    transform: rotate(-45deg);
-  }
+.navList {
+  display: flex;
+  gap: var(--space-xs);
 }
 
-.headerMobileNav {
-  display: none;
-  flex-direction: column;
-  padding: 8px var(--gutter-mobile) 16px;
-  background-color: var(--surface);
-  box-shadow: var(--shadow-nav);
-}
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height-quiet);
+  padding-inline: var(--space-xs);
+  @include type.style(small);
+  color: var(--ink-muted);
+  text-decoration: none;
 
-.headerMobileNavLink {
-  font-size: 16px;
-  font-weight: 600;
-  text-align: left;
-  color: var(--text);
-  background: none;
-  border: none;
-  border-bottom: 1px solid var(--rule);
-  padding: 12px 0;
-  min-height: 44px;
-  cursor: pointer;
-
-  &:last-child {
-    border-bottom: none;
-  }
-
-  &:hover {
-    color: var(--green-accent);
-  }
-}
-
-@media (max-width: 640px) {
-  .headerNav {
-    display: none;
-  }
-
-  .headerMenuToggle {
-    display: flex;
-  }
-
-  .headerMobileNav {
-    display: flex;
-  }
-
-  .headerInner {
-    padding: 0 var(--gutter-mobile);
-  }
-
-  /* An open drawer needs a solid bar above it, scrolled or not. */
-  .header:has(.headerMobileNav) {
-    background-color: var(--surface);
+  @media (hover: hover) {
+    &:hover {
+      color: var(--ink);
+    }
   }
 }
