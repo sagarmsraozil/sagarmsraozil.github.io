@@ -1,15 +1,21 @@
 @use "../../styles/breakpoints" as bp;
 @use "../../styles/type";
 
-// Flex row: the name on the left, the resume button pushed right. The links sit between
-// them from the nav width up; below it they hide and the page scrolls on its own.
+// Flex row: the name on the left, the resume button pushed right. From the nav width up
+// the links sit between them. Below it the row wraps and the links take a second line
+// of their own, which scrolls sideways when the links don't fit.
 .header {
   display: flex;
-  gap: var(--space-md);
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
   align-items: center;
   justify-content: space-between;
   padding: var(--space-md) var(--edge);
   border-bottom: 1px solid var(--hairline);
+
+  @include bp.mq(nav) {
+    flex-wrap: nowrap;
+  }
 }
 
 .brand {
@@ -27,24 +33,37 @@
   width: var(--avatar-small);
   height: var(--avatar-small);
   object-fit: cover;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
 }
 
+// Below the nav width, order and a full basis move the links under the name and button.
 .nav {
-  display: none;
+  order: 1;
+  flex-basis: 100%;
+  min-width: 0;
 
   @include bp.mq(nav) {
-    display: block;
+    order: 0;
+    flex-basis: auto;
   }
 }
 
+// A scrolling box clips what spills over its edge, so the padding leaves room for the focus ring.
 .navList {
   display: flex;
   gap: var(--space-xs);
+  padding: calc(var(--focus-ring-width) + var(--focus-ring-offset));
+  overflow-x: auto;
+
+  @include bp.mq(nav) {
+    padding: 0;
+    overflow-x: visible;
+  }
 }
 
 .navLink {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   min-height: var(--control-height-quiet);
   padding-inline: var(--space-xs);

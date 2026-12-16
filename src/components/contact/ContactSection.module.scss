@@ -52,3 +52,9 @@
   @include type.style(small);
   overflow-wrap: anywhere;
 }
+
+// 44px tall so each link is easy to tap: 18px of text plus 13px above and below.
+.link {
+  display: inline-block;
+  padding-block: calc((var(--control-height-quiet) - 1.125rem) / 2);
+}

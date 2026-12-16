@@ -19,11 +19,14 @@ const ResumeDialogButton = (props: ResumeDialogButtonPropsInterface) => {
   const [view, setView] = useState({ isOpen: false })
   const dialogRef = useRef<HTMLDialogElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
   const titleId = useId()
 
   function handleOpen() {
     setView({ isOpen: true })
     dialogRef.current?.showModal()
+    // Start on Close, so Escape or Enter leaves at once and Tab reaches Download next.
+    closeRef.current?.focus()
   }
 
   function handleCloseClick() {
@@ -63,7 +66,7 @@ const ResumeDialogButton = (props: ResumeDialogButtonPropsInterface) => {
             <a className={download} href={resume.href} download title={resume.downloadLabel}>
               {resume.downloadLabel}
             </a>
-            <button type="button" className={close} title={resume.closeLabel} onClick={handleCloseClick}>
+            <button ref={closeRef} type="button" className={close} title={resume.closeLabel} onClick={handleCloseClick}>
               {resume.closeLabel}
             </button>
           </div>

@@ -24,9 +24,9 @@ Both mixins stop the build with `@error` on a name they don't know.
 | Text and lines | `--ink`, `--ink-muted` (text), `--ink-faint` (icons and dots only), `--hairline`, `--selection`, `--backdrop` |
 | Actions | `--action-fill`, `--action-fill-hover`, `--action-ink` (the email action only), `--step-fill`, `--step-ink` (the pressed chip) |
 | Figures | `--figure-primary`, `--figure-highlight`, `--figure-cool`, `--figure-wash`, `--figure-wash-warm`, `--figure-wash-cool` |
-| Radius by role | `--radius-figure` 20, `--radius-card` 12, `--radius-button` 8, `--radius-pill`, `--radius-focus` 4 |
+| Radius by role | `--radius-figure` 20, `--radius-card` 12, `--radius-button` 8, `--radius-pill` (also avatars and dots) |
 | Shadow | `--shadow-float`, the contact card only |
-| Space | `--space-2xs` 4 through `--space-3xl` 80, `--edge` |
+| Space | `--space-2xs` 4 through `--space-2xl` 48, `--edge` |
 | Sizes | `--page-max` 1120, `--aside-width` 340, `--reading-max` 31rem, control heights 48/44/40, avatars 32/40/56, `--icon-size`, `--dot-size`, gallery row, listing gap, dialog limits |
 | Layers | `--layer-dock`, `--layer-skip-link` |
 | Type | `--font-sans` |
@@ -51,7 +51,7 @@ Modules use tokens, never hex values or raw lengths. `0` and a `1px` hairline ar
 | `phone-wide` | 481px | The contact section's email button stops filling the width |
 | `cards` | 601px | Two columns: work cards, What I bring, references, agent lines |
 | `tablet` | 769px | The three-figure gallery shows; the docked contact bar hides |
-| `nav` | 821px | Header section links show |
+| `nav` | 821px | Header section links join the header row; below it they take a second row that scrolls sideways |
 | `desktop` | 1041px | The body splits into content and the sticky contact card |
 
 ## Rules a change must keep

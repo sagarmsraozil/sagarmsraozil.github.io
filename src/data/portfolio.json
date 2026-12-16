@@ -6,15 +6,16 @@
     "links": [
       { "label": "What I bring", "href": "#bring" },
       { "label": "Work", "href": "#work" },
-      { "label": "With AI agents", "href": "#agents" },
+      { "label": "AI agents", "href": "#agents" },
       { "label": "Not yet proven", "href": "#not-yet-proven" },
-      { "label": "References", "href": "#references" }
+      { "label": "References", "href": "#references" },
+      { "label": "Contact", "href": "#contact" }
     ],
     "resume": {
       "label": "Resume (PDF)",
       "href": "/Sagar_Mishra_Full_Stack_Engineer_Resume_Final.pdf",
       "dialogTitle": "Resume",
-      "downloadLabel": "Download",
+      "downloadLabel": "Download PDF",
       "closeLabel": "Close",
       "frameTitle": "Sagar Mishra's resume"
     }
@@ -67,13 +68,13 @@
         "bullets": [
           "Iruka built stock and order tools for small clothing sellers. I owned architecture, backend, frontend and code review in a team of three, and reviewed 400+ pull requests.",
           "The stock ledger in PostgreSQL locks rows with SELECT FOR UPDATE, so two buyers can't claim the same unit.",
-          "Checkout reserves stock when an order is confirmed. An idempotency key stops a retry from creating a duplicate order.",
+          "I specified checkout to reserve stock when an order is confirmed. An idempotency key stops a retry from creating a duplicate order.",
           "Product drops run through a state machine, so a drop can't jump a stage. Each order is its own state machine too.",
           "Product-page LCP came in under two seconds in Next.js."
         ],
         "stack": ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "Redis"],
         "links": [
-          { "label": "Ask for a walkthrough", "href": "mailto:sagarcrcoc@gmail.com?subject=Iruka%20architecture%20walkthrough", "note": "private repo" }
+          { "label": "Ask for a walkthrough by email", "href": "mailto:sagarcrcoc@gmail.com?subject=Iruka%20architecture%20walkthrough", "note": "private repo" }
         ]
       },
       {
@@ -106,12 +107,12 @@
         "tags": ["agents"],
         "bullets": [
           "A web app for clothing merchants that tracks each lot of stock from order to sale, with a sell-by date for when it goes out of season.",
-          "Two AI coding agents work at a time. I write the specs and 16 architecture decision records, and I review every change before merge.",
+          "Two AI coding agents work at a time. I write the agent instructions and 16 architecture decision records, and I review every change before merge.",
           "A commit gate and lint rules block low-quality AI-generated code."
         ],
         "stack": ["Next.js", "TypeScript", "Express", "PostgreSQL"],
         "links": [
-          { "label": "How I build it", "href": "#ritulo" }
+          { "label": "How I build Ritulo", "href": "#ritulo" }
         ]
       },
       {
@@ -128,7 +129,7 @@
         ],
         "stack": [],
         "links": [
-          { "label": "What it does", "href": "#slimes" }
+          { "label": "More on Slimes", "href": "#slimes" }
         ]
       },
       {
@@ -172,7 +173,7 @@
   },
   "agents": {
     "heading": "How I work with AI agents",
-    "intro": "I run my development through AI coding agents, and I keep the decisions. I decide what gets built, write the spec it's built against, and review what comes back.",
+    "intro": "I build with AI coding agents. Here is what I'm building that way now, the skills the agents run, and the setup around them.",
     "blocks": [
       {
         "id": "ritulo",
@@ -188,7 +189,7 @@
         ],
         "notes": [],
         "links": [
-          { "label": "Ask for a walkthrough", "href": "mailto:sagarcrcoc@gmail.com?subject=Ritulo%20walkthrough", "note": "private repo" },
+          { "label": "Ask for a walkthrough by email", "href": "mailto:sagarcrcoc@gmail.com?subject=Ritulo%20walkthrough", "note": "private repo" },
           { "label": "Lot timeline design", "href": "https://app.notion.com/p/Lot-timeline-3fcb0195dfa781fea098dba7242a8a40", "note": "Notion" }
         ]
       },
@@ -197,16 +198,16 @@
         "heading": "Slimes",
         "meta": "Private · since Nov 2026",
         "body": [
-          "My private software factory. firstmate starts the agents, and Slimes is what they run: 40 skills, chained in seven stages from planning a task to checking it before merge. Its hooks check every edit. One refuses code while the task card has an open gap, and one blocks edits to the answer key I signed."
+          "The skills my agents run: 40 of them, chained in seven stages from planning a task to checking it before merge. Hooks check every edit. One refuses code while the task's spec has an open question, and one blocks edits to the answer key I signed."
         ],
         "items": [
-          { "name": "Planning", "text": "spec-driven, design-read, ticket, chifuyu, hunter-sung, echo, first-principles" },
-          { "name": "Building", "text": "zippo, clean-code, frontend-hero, css-hero, semantic-html" },
-          { "name": "Reviewing", "text": "semantic-html-review, ux-review, claim-check, ethics-gate" },
-          { "name": "Words", "text": "copywriting, seo, record-writer, prompt-coach" }
+          { "name": "Planning", "text": "Write and question the spec, check the business case, weigh how far a design mistake would spread" },
+          { "name": "Building", "text": "Code rules for TypeScript, React, CSS and markup, and a backend engineer that learns only from proven lessons" },
+          { "name": "Reviewing", "text": "Reviews of markup, screens and claims. Writing and reviewing are separate skills, so no agent grades its own work" },
+          { "name": "Words", "text": "Site copy that invents nothing, SEO, and decision records a person reads in 30 seconds" }
         ],
         "notes": [
-          "I test a skill blind before I trust it, against the same task run without it. claim-check scored 5 of 5 with the skill and 1 of 5 without."
+          "I test a skill blind before I trust it, against the same task run without it. My claim-checking skill scored 5 of 5, against 1 of 5 without it."
         ],
         "links": []
       },
@@ -217,7 +218,7 @@
         "body": [],
         "items": [
           { "name": "Claude Code", "text": "My main coding agent. A light model explores the codebase, a stronger one drafts plans, and a mid-tier one writes the code." },
-          { "name": "firstmate", "text": "An open-source agent supervisor. I run parallel agents through it, while schema, API design, review and every merge stay with me." },
+          { "name": "firstmate", "text": "An open-source agent supervisor. It starts the agents and runs them in parallel." },
           { "name": "Claude Design", "text": "Generates UI directions for me to choose between and refine." }
         ],
         "notes": [

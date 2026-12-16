@@ -68,7 +68,6 @@ typography:
     fontWeight: 500
     lineHeight: 1.33
 rounded:
-  sm: 4px
   md: 8px
   lg: 12px
   xl: 20px
@@ -81,7 +80,6 @@ spacing:
   lg: 24px
   xl: 32px
   2xl: 48px
-  3xl: 80px
   edge: clamp(16px, 4vw, 48px)
   reading: 31rem
 components:
@@ -166,8 +164,8 @@ takes a shadow, the resume dialog included.
 ## Shapes
 
 Radius follows the role, and no value sits in between: 20px for a figure, 12px for a card
-or dialog, 8px for a quiet button, full for the email action and the chips, 4px for the
-focus ring's corners.
+or dialog, 8px for a quiet button, full for the email action, the chips and round marks such as
+the avatars and status dots. The focus ring follows the shape it outlines.
 
 ## Components
 
@@ -199,7 +197,8 @@ focus ring's corners.
 | from 601px | Work cards, "What I bring" and references go two to a row |
 | below 769px | One gallery figure; the docked contact bar shows |
 | from 769px | The three-figure gallery; the docked bar hides |
-| from 821px | Section links show in the header |
+| below 821px | Section links take a second header row that scrolls sideways |
+| from 821px | Section links sit in the header row |
 | from 1041px | Content and the sticky contact card sit side by side |
 
 ## Motion

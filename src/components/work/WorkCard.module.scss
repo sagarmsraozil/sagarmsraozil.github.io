@@ -1,3 +1,4 @@
+@use "../../styles/a11y";
 @use "../../styles/type";
 
 // Flow layout: the parts read top to bottom.
@@ -40,7 +41,7 @@
     flex: none;
     width: var(--dot-size);
     height: var(--dot-size);
-    border-radius: 50%;
+    border-radius: var(--radius-pill);
   }
 }
 
@@ -61,21 +62,22 @@
   border-top: 1px solid var(--hairline);
 }
 
-// 44px tall so it's easy to tap.
+// Left as a list item so the browser's open and closed marker shows.
+// 44px tall so it's easy to tap: 18px of text plus 13px above and below.
 .summary {
-  display: flex;
-  align-items: center;
-  min-height: var(--control-height-quiet);
+  padding-block: calc((var(--control-height-quiet) - 1.125rem) / 2);
   @include type.style(small-strong);
-  text-decoration: underline;
-  text-underline-offset: 3px;
   cursor: pointer;
 
   @media (hover: hover) {
     &:hover {
-      text-decoration-thickness: 2px;
+      color: var(--ink-muted);
     }
   }
+}
+
+.summaryContext {
+  @include a11y.visually-hidden;
 }
 
 .bullets {

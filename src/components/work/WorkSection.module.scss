@@ -29,8 +29,11 @@
 }
 
 // WorkFilter sets data-filter on the wrapper; a card without that tag hides.
-[data-filter="money"] .gridItem:not([data-tags~="money"]),
-[data-filter="agents"] .gridItem:not([data-tags~="agents"]),
-[data-filter="lead"] .gridItem:not([data-tags~="lead"]) {
-  display: none;
+// Keep this list in step with WorkTag in src/types/portfolio.ts.
+$work-tags: money, agents, lead;
+
+@each $tag in $work-tags {
+  [data-filter="#{$tag}"] .gridItem:not([data-tags~="#{$tag}"]) {
+    display: none;
+  }
 }

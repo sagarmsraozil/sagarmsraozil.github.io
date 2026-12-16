@@ -22,8 +22,10 @@ const AgentBlockArticle = (props: AgentBlockArticlePropsInterface) => {
 
   return (
     <article id={block.id} className={blockClass}>
-      <h3 className={heading}>{block.heading}</h3>
-      <p className={meta}>{block.meta}</p>
+      <div>
+        <h3 className={heading}>{block.heading}</h3>
+        <p className={meta}>{block.meta}</p>
+      </div>
       {block.body.map((text) => (
         <p key={text} className={paragraph}>
           {text}

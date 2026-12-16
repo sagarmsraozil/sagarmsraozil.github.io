@@ -1,3 +1,4 @@
+@use "../styles/breakpoints" as bp;
 @use "../styles/type";
 
 // Tokens are named by job. DESIGN.md says when to use each one.
@@ -39,7 +40,6 @@
   --radius-card: 12px;
   --radius-button: 8px;
   --radius-pill: 999px;
-  --radius-focus: 4px;
 
   // the only shadow: the floating contact card
   --shadow-float: 0 6px 16px rgba(0, 0, 0, 0.12);
@@ -52,7 +52,6 @@
   --space-lg: 24px;
   --space-xl: 32px;
   --space-2xl: 48px;
-  --space-3xl: 80px;
   --edge: clamp(16px, 4vw, 48px);
 
   // sizes
@@ -68,6 +67,10 @@
   --icon-size: 24px;
   --dot-size: 8px;
   --focus-ring-width: 2px;
+  --underline-offset: 3px;
+  --focus-ring-offset: 3px;
+  --dock-clearance: 88px; // the docked contact bar's height, plus room for a focus ring
+  --title-max: 46rem;
   --gallery-row-height: clamp(150px, 17vw, 220px);
   --listing-gap: clamp(40px, 5vw, 96px);
   --line-name-width: 7.5rem;
@@ -77,11 +80,6 @@
   // layers
   --layer-dock: 10;
   --layer-skip-link: 20;
-
-  // motion
-  --duration-quick: 200ms;
-  --duration-figure: 300ms;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   // type
   --font-sans: var(--font-geist), system-ui, sans-serif;
@@ -97,8 +95,15 @@
   margin: 0;
 }
 
+// On a phone the docked contact bar covers the bottom of the screen, so anything
+// scrolled into view for focus or an anchor stops above it.
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-padding-bottom: var(--dock-clearance);
+
+  @include bp.mq(tablet) {
+    scroll-padding-bottom: 0;
+  }
 }
 
 body {
@@ -145,7 +150,7 @@ ol {
 
 a {
   color: inherit;
-  text-underline-offset: 3px;
+  text-underline-offset: var(--underline-offset);
 }
 
 ::selection {
@@ -154,8 +159,7 @@ a {
 
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--ink);
-  outline-offset: 3px;
-  border-radius: var(--radius-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 // The page under an open modal dialog doesn't scroll.

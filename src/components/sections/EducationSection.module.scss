@@ -11,10 +11,13 @@
 
 .list {
   display: grid;
-  gap: var(--space-md);
+  gap: var(--space-xs);
 }
 
+// 44px tall so the name is easy to tap: 20px of text plus 12px above and below.
 .institution {
+  display: inline-block;
+  padding-block: var(--space-sm);
   @include type.style(label);
 }
 

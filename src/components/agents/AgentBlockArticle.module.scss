@@ -13,7 +13,6 @@
 }
 
 .meta {
-  margin-top: calc(-1 * var(--space-xs));
   @include type.style(small);
   color: var(--ink-muted);
 }

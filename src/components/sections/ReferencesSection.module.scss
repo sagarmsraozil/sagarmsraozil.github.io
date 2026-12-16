@@ -38,10 +38,13 @@
   height: var(--avatar-medium);
   background: var(--surface-muted);
   @include type.style(small-strong);
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
 }
 
+// 44px tall so the name is easy to tap: 20px of text plus 12px above and below.
 .name {
+  display: inline-block;
+  padding-block: var(--space-sm);
   @include type.style(label);
 }
 
@@ -51,6 +54,7 @@
 }
 
 .closing {
+  max-width: var(--reading-max);
   margin-top: var(--space-lg);
   @include type.style(small);
   color: var(--ink-muted);

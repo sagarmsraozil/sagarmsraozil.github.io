@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import styles from './CopyEmailButton.module.scss'
 
 const { button, buttonStretch, buttonCompact, status } = styles
@@ -29,6 +29,7 @@ interface CopyEmailButtonPropsInterface {
 const CopyEmailButton = (props: CopyEmailButtonPropsInterface) => {
   const { email, copyLabel, copiedLabel, copiedAnnouncement, variant } = props
   const [view, setView] = useState({ isCopied: false })
+  const timerRef = useRef<number | undefined>(undefined)
 
   const buttonClass = VARIANT_CLASS[variant]
   const label = view.isCopied ? copiedLabel : copyLabel
@@ -42,12 +43,14 @@ const CopyEmailButton = (props: CopyEmailButtonPropsInterface) => {
       return
     }
     setView({ isCopied: true })
-    window.setTimeout(() => setView({ isCopied: false }), COPIED_DISPLAY_MS)
+    // A second click restarts the wait instead of stacking a second timer.
+    window.clearTimeout(timerRef.current)
+    timerRef.current = window.setTimeout(() => setView({ isCopied: false }), COPIED_DISPLAY_MS)
   }
 
   return (
     <>
-      <button type="button" className={buttonClass} title={copyLabel} onClick={handleClick}>
+      <button type="button" className={buttonClass} title={label} onClick={handleClick}>
         {label}
       </button>
       <span className={status} role="status">

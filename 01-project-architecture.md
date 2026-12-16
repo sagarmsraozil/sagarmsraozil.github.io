@@ -80,7 +80,7 @@ trailingSlash: true      // URLs end with /
 
 ## Key Architectural Decisions
 
-1. **Single-page portfolio** — one route (`page.tsx`), anchor-link navigation (`#bring`, `#work`, `#agents`, `#not-yet-proven`, `#references`)
+1. **Single-page portfolio** — one route (`page.tsx`), anchor-link navigation (`#bring`, `#work`, `#agents`, `#not-yet-proven`, `#references`, `#contact`)
 2. **Static export** — no server runtime, pure HTML/CSS/JS served from CDN
 3. **Data-driven** — all content in `portfolio.json`, typed via `portfolio.ts`, passed as props
 4. **Minimal client JS** — only `ResumeDialogButton`, `WorkFilter` and `CopyEmailButton` are `'use client'`; everything else is a Server Component

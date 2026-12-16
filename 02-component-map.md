@@ -11,7 +11,7 @@ RootLayout (server)                     app/layout.tsx — font, metadata, JSON-
 └── HomePage (server)                   app/page.tsx — renders PortfolioPage with portfolio.json
     └── PortfolioPage (server)          layout/ — the page frame and the listing grid
         ├── SkipLink
-        ├── Header                      brand, section nav (from 821px), resume button
+        ├── Header                      brand, section nav (own scrolling row below 821px), resume button
         │   └── ResumeDialogButton (client)   native modal dialog with the PDF
         ├── main#main
         │   ├── ListingHero             gallery of three labelled Figures, h1, facts row
@@ -63,7 +63,7 @@ RootLayout (server)                     app/layout.tsx — font, metadata, JSON-
 | WorkFilter | Chip clicks | `{ activeFilter, hasChanged }` |
 | CopyEmailButton | Clipboard | `{ isCopied }` |
 
-The cards and figures stay server-rendered. WorkFilter receives the card list as `children` and only sets `data-filter` on its wrapper; `WorkSection.module.scss` hides cards whose `data-tags` lack that tag.
+The cards and figures stay server-rendered. WorkFilter receives the card list as `children` and only sets `data-filter` on its wrapper; `WorkSection.module.scss` hides cards whose `data-tags` lack that tag, from a `$work-tags` list kept in step with `WorkTag`.
 
 ## How to Add a Section
 
@@ -80,5 +80,7 @@ The cards and figures stay server-rendered. WorkFilter receives the card list as
 - Chips are buttons with `aria-pressed`; a `role="status"` line announces "Showing n of 6".
 - Not yet proven uses `<s>` for the claim and keeps the reason in words, because `s` isn't announced.
 - The copy button announces "Email address copied" through a visually hidden status.
-- The resume dialog is `showModal()`: the page behind is inert, Escape closes it, focus returns to the button.
+- The resume dialog is `showModal()`: the page behind is inert, focus starts on Close, Escape closes it, focus returns to the button. Escape doesn't reach the dialog while focus is inside the PDF viewer.
+- "How it works" is a native `summary` with its marker kept, and a visually hidden ", {card title}" so each of the six has its own name.
+- Below 769px, `scroll-padding-bottom` keeps a focused control above the docked contact bar.
 - Every link and button has a `title` equal to its label.

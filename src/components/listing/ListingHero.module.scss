@@ -44,11 +44,12 @@
 }
 
 .title {
-  max-width: 30ch;
+  max-width: var(--title-max);
   @include type.style(display);
 }
 
 .facts {
+  max-width: var(--reading-max);
   margin-top: var(--space-xs);
   color: var(--ink-muted);
 }

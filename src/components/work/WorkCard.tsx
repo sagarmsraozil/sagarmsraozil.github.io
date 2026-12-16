@@ -14,6 +14,7 @@ const {
   statusPreLaunch,
   details,
   summary,
+  summaryContext,
   bullets,
   stack,
   links,
@@ -39,6 +40,7 @@ interface WorkCardPropsInterface {
 const WorkCard = (props: WorkCardPropsInterface) => {
   const { card: work, detailsLabel } = props
   const statusClass = STATUS_CLASS[work.status.kind]
+  const summaryContextText = `, ${work.title}`
   const hasStack = work.stack.length > 0
   const stackLine = work.stack.join(STACK_SEPARATOR)
   const linkItems = work.links.map(({ label, href, note }) => ({
@@ -59,6 +61,7 @@ const WorkCard = (props: WorkCardPropsInterface) => {
       <details className={details}>
         <summary className={summary} title={detailsLabel}>
           {detailsLabel}
+          <span className={summaryContext}>{summaryContextText}</span>
         </summary>
         <ul className={bullets}>
           {work.bullets.map((bullet) => (

@@ -3,7 +3,7 @@ import type { ContactData } from '@/types/portfolio'
 import CopyEmailButton from './CopyEmailButton'
 import styles from './ContactSection.module.scss'
 
-const { band, inner, heading, body, action, small, links } = styles
+const { band, inner, heading, body, action, small, links, link } = styles
 
 interface ContactSectionPropsInterface {
   readonly contact: ContactData
@@ -36,12 +36,12 @@ const ContactSection = (props: ContactSectionPropsInterface) => {
           <p className={small}>{contact.reassurance}</p>
           <p className={links}>
             {section.emailPrefix}{' '}
-            <a href={mailtoHref} title={contact.email}>
+            <a className={link} href={mailtoHref} title={contact.email}>
               {contact.email}
             </a>
           </p>
           <p className={links}>
-            <a href={section.resumeHref} title={section.resumeLabel}>
+            <a className={link} href={section.resumeHref} title={section.resumeLabel}>
               {section.resumeLabel}
             </a>
           </p>

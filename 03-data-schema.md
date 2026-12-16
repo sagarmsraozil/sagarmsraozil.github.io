@@ -61,7 +61,7 @@ Each block renders as an `article` with its `id` as the anchor, so a work card c
 2. A new figure needs a new `FigureName` and a drawing in `src/components/figures/Figure.tsx`, built only from recorded numbers.
 
 ### Add a filter
-1. Add the id to `WorkTag` in `src/types/portfolio.ts`, the chip to `work.filters[]`, and a hide rule to `WorkSection.module.scss`.
+1. Add the id to `WorkTag` in `src/types/portfolio.ts`, the chip to `work.filters[]`, and the tag to `$work-tags` in `WorkSection.module.scss`.
 
 ### Change contact details
 1. `contact.email` feeds every copy button and the mailto link. Work rights live in `contact.card.rows[]`, `contact.dock` and `listing.facts`.
