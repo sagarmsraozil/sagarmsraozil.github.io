@@ -1,138 +1,84 @@
 # Component Map
 
-> Every component in the project, its props, render boundary (server/client), and relationships. Consult when adding sections, modifying component APIs, or debugging render issues.
+> Every component, its props, and whether it runs on the server or the client. Consult when adding sections, changing a component's props, or debugging render issues.
 
 ## Component Hierarchy
 
-The site is a CV-style single page whose section order mirrors amitj.me/cv.
+The site is one listing page (see [DESIGN.md](./DESIGN.md)).
 
 ```
-RootLayout (server)                    — layout.tsx
-├── ConstellationBackground (client)   — fixed, z-index: 0, ambient 2D-canvas network (see 04-design-system.md)
-└── HomePage (server)                  — page.tsx
-    ├── Header (client)                — 'use client', scroll + menu + CV modal state
-    │   └── CVModal (client)           — 'use client', modal with PDF iframe
-    ├── IntroSection (server)          — profile header block: name/title/photo/contact/visa/CTAs
-    ├── SummarySection (server)        — SectionLabel + narrative summary + spoken languages
-    ├── SkillsSection (server)
-    │   └── SectionLabel
-    ├── AiEngineeringSection (server)  — House Green feature band, placed before Experience
-    │   ├── SectionLabel
-    │   └── AiBlock[]                  — e-warehouse, the setup, skills; prose + named lines + notes + links
-    │       ├── StackTag[]
-    │       └── ResourceLinks
-    ├── ExperienceSection (server)
-    │   ├── SectionLabel
-    │   └── ExperienceCard[]           — white card, bulleted achievements
-    │       ├── StackTag[]
-    │       └── ResourceLinks
-    ├── ProjectsSection (server)
-    │   ├── SectionLabel
-    │   ├── ProjectCard[]              — detailed projects (Nexus, Aroma), bulleted
-    │   │   └── StackTag[]
-    │   └── AdditionalProjectCard[]    — "Earlier projects" (Hospital, Futsal)
-    │       └── StackTag[]
-    ├── EducationSection (server)
-    │   └── SectionLabel
-    ├── ReferencesSection (server)
-    │   └── SectionLabel
-    └── CTASection (server)            — House Green footer band: email, Download-CV button, socials, copyright
-        └── SectionLabel
+RootLayout (server)                     app/layout.tsx — font, metadata, JSON-LD
+└── HomePage (server)                   app/page.tsx — renders PortfolioPage with portfolio.json
+    └── PortfolioPage (server)          layout/ — the page frame and the listing grid
+        ├── SkipLink
+        ├── Header                      brand, section nav (from 821px), resume button
+        │   └── ResumeDialogButton (client)   native modal dialog with the PDF
+        ├── main#main
+        │   ├── ListingHero             gallery of three labelled Figures, h1, facts row
+        │   ├── body grid (content | aside from 1041px)
+        │   │   ├── ListingIntro        photo, career line, intro paragraphs
+        │   │   ├── BringSection        #bring, six LineIcon rows
+        │   │   ├── WorkSection         #work
+        │   │   │   └── WorkFilter (client)  chips + data-filter wrapper
+        │   │   │       └── ul > li[data-tags] > WorkCard   article, decorative Figure, details
+        │   │   ├── AgentsSection       #agents
+        │   │   │   └── AgentBlockArticle   #ritulo, #slimes, #setup
+        │   │   ├── NotYetProvenSection #not-yet-proven
+        │   │   ├── ReferencesSection   #references
+        │   │   ├── EducationSection    #education
+        │   │   └── ContactCard         aside, sticky, from 1041px
+        │   └── ContactSection          #contact, the closing band
+        ├── Footer                      social links, copyright
+        └── ContactDock                 aside, sticky bottom bar, below 769px
 ```
 
-### Ambient Background (`components/ambient/`)
+`CopyEmailButton (client)` is used by ContactCard, ContactSection and ContactDock.
 
-The constellation background (design modelled on amitj.me), mounted once in `layout.tsx` — outside `HomePage`, so it persists as a single instance regardless of what the page renders. See [04-design-system.md](./04-design-system.md#ambient-background) for the design rationale and [07-react-nextjs-patterns.md](./07-react-nextjs-patterns.md) for the canvas lifecycle pattern.
+## Folders
 
-| Module | Role |
+| Folder | Holds |
 |---|---|
-| `ConstellationBackground.tsx` | Mounts the canvas, owns the renderer lifecycle via one `useEffect` (canonical Effect use case — a browser API subscription, not a data transform), wires `resize`/`scroll`/`pointermove`/`pointerdown`/`visibilitychange`, and suppresses bursts on interactive elements and the CV dialog |
-| `src/lib/constellation/renderer.ts` | `ConstellationRenderer` class — node seeding, drift physics, pointer pull, BFS burst propagation, ambient pulses, and the 2D-canvas draw loop. Reads its two colours from CSS tokens (`readPalette()`) |
-| `src/lib/constellation/config.ts` | `CONSTELLATION_CONFIG` — every tunable number in one place |
-| `src/hooks/useReducedMotion.ts` | Live `matchMedia` via `useSyncExternalStore`; re-checks on change since the OS setting can flip mid-session |
+| `components/layout/` | PortfolioPage, SkipLink, Header, ResumeDialogButton, Footer |
+| `components/listing/` | ListingHero, ListingIntro, BringSection |
+| `components/work/` | WorkSection, WorkFilter, WorkCard |
+| `components/figures/` | Figure: six SVG drawings from recorded facts |
+| `components/agents/` | AgentsSection, AgentBlockArticle |
+| `components/sections/` | NotYetProvenSection, ReferencesSection, EducationSection |
+| `components/contact/` | ContactCard, ContactDock, ContactSection, CopyEmailButton |
+| `components/ui/` | LineIcon |
 
-Zero server-component involvement — this is the one part of the tree that's a pure client leaf mounted directly from the server-rendered `RootLayout`, which is exactly the pattern doc 07 already recommends ("push `'use client'` as far down the tree as possible").
+## Conventions
 
-## Section Components
-
-All section components follow the same pattern:
-- Accept `data` prop typed from `@/types/portfolio`
-- Props wrapped in `Readonly<>`
-- Render semantic HTML (`<section>`, `<article>`)
-- Paired with `*.module.scss` file
-- Server components by default (no `'use client'`)
-
-| Component | File | Data Prop | Section ID | Notes |
-|---|---|---|---|---|
-| IntroSection | `sections/IntroSection.tsx` | `HeaderData` | — | Profile header: name, title + stack line, round photo, contact line (`·` separated), work-rights/visa, CTAs (See work / Download CV) |
-| SummarySection | `sections/SummarySection.tsx` | `SummaryData` | `#summary` | Bold heading + narrative summary + spoken-language pills |
-| SkillsSection | `sections/SkillsSection.tsx` | `SkillsData` | `#skills` | 8 categories in one white card, inline text with dots |
-| ExperienceSection | `sections/ExperienceSection.tsx` | `ExperienceData` | `#experience` | Entries via ExperienceCard (bulleted) |
-| ProjectsSection | `sections/ProjectsSection.tsx` | `ProjectsData` | `#projects` | Detailed ProjectCard[] + "Earlier projects" AdditionalProjectCard[] |
-| AiEngineeringSection | `sections/AiEngineeringSection.tsx` | `AiEngineeringData` | `#ai-engineering` | House Green feature band before Experience: intro, then three blocks (e-warehouse, the setup, agent skills) with optional outbound links |
-| EducationSection | `sections/EducationSection.tsx` | `EducationData` | `#education` | 2 institutions, clickable links |
-| ReferencesSection | `sections/ReferencesSection.tsx` | `ReferencesData` | `#references` | 5 people with initials avatars, LinkedIn links |
-| CTASection | `sections/CTASection.tsx` | `CTAData` | `#contact` | House Green band (`--green-house`), email link, Download-CV button, social links, copyright |
-
-## Sub-Components (within sections/)
-
-| Component | Props | Used By |
-|---|---|---|
-| ExperienceCard | `entry: ExperienceEntry` | ExperienceSection — white card, bulleted `<ul>`, optional stack and links |
-| ProjectCard | `project: ProjectEntry` | ProjectsSection — white card, name/description, bulleted `<ul>`, stack, links, optional code note |
-| AdditionalProjectCard | `project: EarlierProject` | ProjectsSection — compact card for earlier projects |
-
-## UI Primitives (components/ui/)
-
-| Component | Props | Purpose |
-|---|---|---|
-| SectionLabel | `text: string`, `className?: string`, `as?: 'p' \| 'h2'` | 13px uppercase eyebrow in Starbucks Green above section headings (default `<p>`). On dark bands, override the colour with a two-class selector (`.ai .aiLabel`) so stylesheet order can't break it |
-| StackTag | `label: string` | Full pill, `--green-light` fill, House Green 13px/600 label |
-| ResourceLinks | `links: ResourceLinkData[]`, `label?: string` | **The single outbound-link primitive.** Small-caps group label + row of Green Accent outlined pill chips (icon · label · optional note), 44px min tap target. Server component — adds zero client JS. Group label derives from data: all `kind: 'repo'` → "Source", else "Visit" |
-| icons.tsx | `className?: string` | `ExternalIcon` (Lucide arrow-up-right) and `GithubIcon` (Lucide github, line style). Inline SVG, `aria-hidden`, no dependency and no CDN — the static export must not request external assets |
-| CVModal | `isOpen: boolean`, `onClose: () => void`, `pdfHref: string` | White 12px-radius modal with PDF iframe, Green Accent download pill, Escape to close |
-
-**All outbound links go through `ResourceLinks`.** Before this primitive existed, each card styled its own `<a>` as 13px muted text with no underline, border, or icon — making links the least visible element on the card. Don't reintroduce ad-hoc link styling; add to `links[]` in the data instead.
-
-Note: `ExperienceCard`'s company name is deliberately **not** a link. Linking the heading *and* showing chips would mean two links to different URLs from one card, one of which (a 28px heading with only a hover colour change) had no affordance at all.
+- A component is a default export, takes `props` and destructures it on its first line, with a named `readonly` props interface.
+- Module classes come out of `styles` once, at the top of the file.
+- Labels, classes and handlers are named above the `return`; the markup holds names only, no ternaries.
+- A choice of look is one `variant` union (`Figure`: labelled or decorative; `CopyEmailButton`: stretch, standard or compact).
+- Section headings get their id from `useId()` and label the section with `aria-labelledby`.
 
 ## Client Components
 
-| Component | Why Client | State Used |
+| Component | Why client | State |
 |---|---|---|
-| Header | Scroll listener, hamburger toggle, CV modal trigger | `scrolled`, `menuOpen`, `cvOpen` |
-| CVModal | Modal behavior, keyboard handling, focus management | Uses `useEffect` + `useRef` |
-| ConstellationBackground | Owns a 2D canvas and its rAF loop — a canonical Effect use case | `useReducedMotion` (`useSyncExternalStore`); no React state at all — the `ConstellationRenderer` instance lives inside the effect |
+| ResumeDialogButton | Opens and closes a `<dialog>`, returns focus to its button | `{ isOpen }`, so the PDF frame loads only when opened |
+| WorkFilter | Chip clicks | `{ activeFilter, hasChanged }` |
+| CopyEmailButton | Clipboard | `{ isCopied }` |
 
-## Data Flow
+The cards and figures stay server-rendered. WorkFilter receives the card list as `children` and only sets `data-filter` on its wrapper; `WorkSection.module.scss` hides cards whose `data-tags` lack that tag.
 
-```
-portfolio.json
-    ↓ (imported at build time)
-page.tsx (casts to PortfolioData)
-    ↓ (destructured and passed as props)
-Each section component receives its typed slice
-    ↓ (renders HTML)
-Static HTML output in /out
-```
+## How to Add a Section
 
-## How to Add a New Section
+1. Add its data and type to `portfolio.json` and `src/types/portfolio.ts`.
+2. Create `ComponentName.tsx` + `.module.scss` in the folder for its domain.
+3. Render it in `PortfolioPage.tsx` in reading order, with a section `id` if the nav links to it.
+4. Add a nav link to `header.links[]` if needed.
 
-1. Create `src/components/sections/NewSection.tsx` + `.module.scss`
-2. Define the data interface in `src/types/portfolio.ts`
-3. Add the data key to `PortfolioData` interface
-4. Add content to `src/data/portfolio.json`
-5. Import and render in `src/app/page.tsx` in the correct position
-6. Add section ID (e.g. `id="new-section"`) if it needs anchor navigation
-7. Update `portfolio.json` navigation links if needed
+## Accessibility Patterns
 
-## Accessibility Patterns Used
-
-- Semantic HTML: `<section>`, `<article>`, `<header>`, `<footer>`, `<nav>`, `<address>`
-- ARIA: `aria-label` on navs, `aria-expanded` on hamburger, `aria-modal` on CVModal
-- `role="list"` on reference items
-- Keyboard: Escape closes CVModal
-- Focus management: CVModal receives focus on open via `ref.focus()`
-- Global `:focus-visible` outline (Green Accent) in `globals.scss` — applies site-wide; the `house-band` mixin switches it to white on dark bands
-- Global `@media (prefers-reduced-motion: reduce)` collapses all transitions/animations to near-zero
-- ConstellationBackground: `aria-hidden="true"` on the whole wrapper (it is decoration, screen readers should never announce it); `prefers-reduced-motion` is watched live, not read once; the canvas never intercepts pointer events (`pointer-events: none`) so it cannot block or steal focus from anything
+- Skip link first, then `header`, `nav aria-label="Main"`, `main#main`, `footer`.
+- One `h1` (the listing title), an `h2` per section, `h3` per card and agent block.
+- Gallery figures are `role="img"` with a label; card figures are `aria-hidden` because the card title says the same thing.
+- Chips are buttons with `aria-pressed`; a `role="status"` line announces "Showing n of 6".
+- Not yet proven uses `<s>` for the claim and keeps the reason in words, because `s` isn't announced.
+- The copy button announces "Email address copied" through a visually hidden status.
+- The resume dialog is `showModal()`: the page behind is inert, Escape closes it, focus returns to the button.
+- Every link and button has a `title` equal to its label.

@@ -10,7 +10,7 @@
 | UI | React | 19.0.0 |
 | Language | TypeScript (strict mode) | 5.x |
 | Styling | Sass (CSS Modules, `*.module.scss`) | 1.77.0 |
-| Fonts | Google Fonts via `next/font` (Manrope — SoDoSans substitute, see `DESIGN.md`) | — |
+| Fonts | Geist via `next/font/google` (see `DESIGN.md`) | — |
 | Linting | ESLint + `eslint-config-next` | 9.x |
 | Deploy | GitHub Pages via GitHub Actions | — |
 | Node | 20 (CI) | — |
@@ -20,40 +20,27 @@
 ```
 sagarmsraozil.github.io/
 ├── .github/workflows/deploy.yml    # CI/CD — builds and deploys to GitHub Pages
-├── DESIGN.md                       # Upstream Starbucks design reference (getdesign); adapted in 04-design-system.md
+├── DESIGN.md                       # The design: tokens plus reasons; 04-design-system.md maps it to code
 ├── public/
-│   ├── Sagar_Mishra_Full_Stack_Engineer_Resume_Final.pdf     # Resume (Dec 2026), source of truth for career facts (served statically, opened in CVModal)
+│   ├── Sagar_Mishra_Full_Stack_Engineer_Resume_Final.pdf     # Resume (Dec 2026), source of truth for career facts (served statically, previewed in ResumeDialogButton)
 │   ├── sagar.jpeg                  # Profile photo
 │   ├── robots.txt
 │   ├── sitemap.xml
 │   └── .nojekyll
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx              # Root layout: font, metadata, JSON-LD, ConstellationBackground
-│   │   ├── page.tsx                # Home page: imports all sections, passes data
-│   │   └── globals.scss            # CSS reset + custom properties (design tokens)
+│   │   ├── layout.tsx              # Root layout: font, metadata, JSON-LD
+│   │   ├── page.tsx                # Home page: renders PortfolioPage with portfolio.json
+│   │   └── globals.scss            # Tokens on :root, reset, element styles
 │   ├── styles/
-│   │   └── _mixins.scss            # Shared Sass mixins: pill, card, eyebrow, section, house-band
-│   ├── components/
-│   │   ├── ambient/
-│   │   │   └── ConstellationBackground.tsx + .module.scss   # 'use client' — fixed canvas layer
-│   │   ├── layout/
-│   │   │   └── Header.tsx + .module.scss     # 'use client' — scroll detection, hamburger, CV modal trigger
-│   │   ├── sections/               # 9 section components + 3 card sub-components
-│   │   │   ├── IntroSection, SummarySection, SkillsSection
-│   │   │   ├── ExperienceSection, ExperienceCard
-│   │   │   ├── ProjectsSection, ProjectCard, AdditionalProjectCard
-│   │   │   ├── AiEngineeringSection, EducationSection, ReferencesSection
-│   │   │   └── CTASection          # (each .tsx + .module.scss)
-│   │   └── ui/
-│   │       ├── CVModal, SectionLabel, StackTag, ResourceLinks   # (.tsx + .module.scss)
-│   │       └── icons.tsx
-│   ├── hooks/
-│   │   └── useReducedMotion.ts     # live prefers-reduced-motion via useSyncExternalStore
-│   ├── lib/
-│   │   └── constellation/
-│   │       ├── config.ts           # CONSTELLATION_CONFIG — every tunable number
-│   │       └── renderer.ts         # ConstellationRenderer — physics + 2D canvas draw loop
+│   │   ├── _type.scss              # type.style(name)
+│   │   ├── _breakpoints.scss       # bp.mq(name), min-width only
+│   │   ├── _a11y.scss              # visually-hidden
+│   │   └── fonts.ts                # Geist via next/font
+│   ├── consts/
+│   │   └── siteConsts.ts           # Page metadata and JSON-LD
+│   ├── components/                 # by domain: layout, listing, work, figures, agents,
+│   │                               # sections, contact, ui (see 02-component-map.md)
 │   ├── data/
 │   │   └── portfolio.json          # Single source of truth for all content
 │   └── types/
@@ -93,13 +80,13 @@ trailingSlash: true      // URLs end with /
 
 ## Key Architectural Decisions
 
-1. **Single-page portfolio** — one route (`page.tsx`), anchor-link navigation (`#work`, `#experience`, `#about`, `#contact`)
+1. **Single-page portfolio** — one route (`page.tsx`), anchor-link navigation (`#bring`, `#work`, `#agents`, `#not-yet-proven`, `#references`)
 2. **Static export** — no server runtime, pure HTML/CSS/JS served from CDN
 3. **Data-driven** — all content in `portfolio.json`, typed via `portfolio.ts`, passed as props
-4. **Minimal client JS** — only `Header` and `CVModal` are `'use client'`; all sections are Server Components
+4. **Minimal client JS** — only `ResumeDialogButton`, `WorkFilter` and `CopyEmailButton` are `'use client'`; everything else is a Server Component
 5. **CSS Modules** — scoped styling per component, zero runtime CSS-in-JS
-6. **No external state library** — `useState` in Header is the only state; everything else is static props
-7. **No images** — avatar uses initials fallback; references use computed initials
+6. **No external state library** — each client component holds one small `useState`; everything else is static props
+7. **Few images** — one photo; the work is shown as SVG figures drawn from recorded facts; references use initials
 
 ## Path Alias
 

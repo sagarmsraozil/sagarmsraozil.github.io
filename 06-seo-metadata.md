@@ -2,85 +2,29 @@
 
 > Everything about search engine optimization, structured data, social sharing, and metadata for this site. Consult when updating meta tags, improving search visibility, or adding pages.
 
-## Current Metadata (in `layout.tsx`)
+## Current Metadata (in `src/consts/siteConsts.ts`)
 
-### Meta Tags
-
-The description is a single `SITE_DESCRIPTION` constant reused across meta, OG, and Twitter.
+`HOME_PAGE_META_DATA` is exported as `metadata` from `src/app/layout.tsx`. One title and one description feed the meta tags, Open Graph and the Twitter card.
 
 ```
-Title:       "Sagar Mishra -- Full-Stack Engineer"
-Description: "Full-stack engineer in Melbourne. Two years at Programiz (100,000+ paid
-              learners), then led four engineers at Jobss.ai and a team of three on a
-              Next.js site. React, Next.js, Node.js, TypeScript, PostgreSQL, Laravel.
-              Full work rights (visa 485)."
-Keywords:    Sagar Mishra, full-stack engineer Melbourne, software engineer Melbourne,
-             React developer Melbourne, Next.js developer, Node.js engineer,
-             Laravel developer, Django developer, hire software engineer Melbourne,
-             Programiz Pro engineer
+metadataBase: https://sagarmsraozil.github.io
+Title:        "Sagar Mishra · Full-stack engineer in Melbourne"   (47 characters)
+Description:  "Full-stack engineer in Melbourne. Paddle checkout for 100,000+ learners,
+               a row-locked stock ledger, and 124 PRs shipped with AI agents. Full work
+               rights."   (153 characters)
+Canonical:    /
+og:type website · og:siteName "Sagar Mishra" · og:locale en_AU · og:image /sagar.jpeg
+twitter:card summary · twitter:creator @SagarMi31569172
 ```
 
-### Open Graph
+There is no `keywords` meta tag: Google doesn't use it.
 
-```
-og:title       "Sagar Mishra -- Full-Stack Engineer"
-og:description  <SITE_DESCRIPTION>
-og:type        website
-og:url         https://sagarmsraozil.github.io
-og:siteName    "Sagar Mishra"
-og:locale      en_AU
-og:image       https://sagarmsraozil.github.io/sagar.jpeg
-```
+## JSON-LD Structured Data
 
-### Twitter Card
+`PERSON_SCHEMA` and `WEBSITE_SCHEMA` in `siteConsts.ts`, rendered by the root layout through `toJsonLd()`, which escapes `<` so the JSON can't close its script tag. They mark up only what the page shows, so the Person has no telephone.
 
-```
-twitter:card        summary_large_image
-twitter:title       "Sagar Mishra -- Full-Stack Engineer"
-twitter:description  <SITE_DESCRIPTION>
-twitter:creator     @SagarMi31569172
-twitter:image       https://sagarmsraozil.github.io/sagar.jpeg
-```
-
-## JSON-LD Structured Data (in `layout.tsx <head>`)
-
-### Person Schema
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Sagar Mishra",
-  "jobTitle": "Full-Stack Engineer",
-  "email": "sagarcrcoc@gmail.com",
-  "telephone": "+61424308228",
-  "url": "https://sagarmsraozil.github.io",
-  "image": "https://sagarmsraozil.github.io/sagar.jpeg",
-  "sameAs": [
-    "https://www.linkedin.com/in/sagar-mishra-a3455121b/",
-    "https://github.com/sagarmsraozil",
-    "https://x.com/SagarMi31569172"
-  ],
-  "knowsAbout": ["React", "Next.js", "Node.js", "TypeScript", "PostgreSQL", "Laravel", "Django", "Full-stack Engineering", "Software Architecture"],
-  "alumniOf": [
-    { "@type": "CollegeOrUniversity", "name": "Victorian Institute of Technology", "url": "https://vit.edu.au" },
-    { "@type": "CollegeOrUniversity", "name": "Softwarica College of IT and E-commerce", "url": "https://softwarica.edu.np" }
-  ],
-  "address": { "@type": "PostalAddress", "addressLocality": "Melbourne", "addressCountry": "AU" }
-}
-```
-
-### WebSite Schema
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Sagar Mishra",
-  "url": "https://sagarmsraozil.github.io",
-  "description": "Personal website of Sagar Mishra, full-stack engineer based in Melbourne."
-}
-```
+- **Person:** name, `jobTitle` "Full-stack engineer", email, url, image, `sameAs` (LinkedIn, GitHub, X), `knowsAbout` (the facts-row stack plus Next.js), both universities, Melbourne.
+- **WebSite:** name and url, on the home page so Google can pick the site name.
 
 ## Static SEO Files (in `public/`)
 
@@ -106,16 +50,16 @@ Disables Jekyll processing on GitHub Pages (required for Next.js static export).
 
 `https://sagarmsraozil.github.io`
 
-Defined as `SITE_URL` constant in `layout.tsx`. Update there if domain changes.
+Defined as `SITE_URL` in `src/consts/siteConsts.ts`. Update there if the domain changes.
 
 ## When to Update Metadata
 
-- **Changed job title or location** — update `metadata.title`, `metadata.description`, `personSchema.jobTitle`, `personSchema.address`
-- **New social profile** — add to `personSchema.sameAs[]` and `portfolio.json` → `cta.links[]`
-- **New skill or technology** — add to `personSchema.knowsAbout[]` and `metadata.keywords[]`
-- **Custom domain** — update `SITE_URL` in `layout.tsx`, `sitemap.xml`, and `robots.txt`
-- **Added a photo** — update `personSchema.image`, `openGraph.images`, and `twitter.images` to match the actual file path (currently `/sagar.jpeg`)
-- **Changed the description** — edit the single `SITE_DESCRIPTION` constant in `layout.tsx` (feeds meta, OG, and Twitter)
+- **Changed job title or location** — update `SITE_TITLE`, `SITE_DESCRIPTION`, `PERSON_SCHEMA.jobTitle` and `PERSON_SCHEMA.address`
+- **New social profile** — add to `PERSON_SCHEMA.sameAs[]` and `portfolio.json` → `footer.links[]`
+- **New skill or technology** — add to `PERSON_SCHEMA.knowsAbout[]` once the page shows it
+- **Custom domain** — update `SITE_URL` in `siteConsts.ts`, `sitemap.xml`, and `robots.txt`
+- **Added a photo** — update `PERSON_SCHEMA.image` and `SHARE_IMAGE` (currently `/sagar.jpeg`)
+- **Changed the description** — edit `SITE_DESCRIPTION` in `siteConsts.ts` (feeds meta, OG and Twitter), and keep it under 155 characters
 
 ## SEO Thinking Framework (Distilled)
 

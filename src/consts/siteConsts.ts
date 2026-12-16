@@ -5,7 +5,7 @@ export const SITE_URL = 'https://sagarmsraozil.github.io'
 const SITE_TITLE = 'Sagar Mishra · Full-stack engineer in Melbourne'
 
 const SITE_DESCRIPTION =
-  'Full-stack engineer in Melbourne. Paddle checkout for 100,000+ learners at Programiz, a row-locked stock ledger, and 124 PRs shipped with AI agents. Full work rights.'
+  'Full-stack engineer in Melbourne. Paddle checkout for 100,000+ learners, a row-locked stock ledger, and 124 PRs shipped with AI agents. Full work rights.'
 
 const SHARE_IMAGE = { url: '/sagar.jpeg', alt: 'Sagar Mishra' }
 

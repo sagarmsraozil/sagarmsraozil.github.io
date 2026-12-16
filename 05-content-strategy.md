@@ -18,7 +18,7 @@ Reaches the CTA already having mentally said yes
 
 Every design and copy decision serves this arc. Nothing on the page is decorative.
 
-> **Format note (2026 rebuild):** the site was restructured into a CV-style single page whose information architecture mirrors amitj.me/cv (sticky section nav → header block → factual, reverse-chronological sections). The tone is **hybrid**: narrative voice is preserved in the Summary; Experience, Projects, and Skills are factual and bulleted. The visual design is now the Starbucks-derived system in [04-design-system.md](./04-design-system.md).
+> **Format note (Dec 2026 redesign):** the site is one listing page, built the way Airbnb builds an "is this the one?" page, with the work shown as six filterable cards. Proof comes before method. The design is in [DESIGN.md](./DESIGN.md); the product brief, with the readers and the content rules, is [PRODUCT.md](./PRODUCT.md).
 
 > **Gamification removed (Sept 2026):** the interactive "Diagnosis Layer" (case-file quizzes on four entries, a "Cases N/4" header chip, and an unlock-on-completion email composer) was removed entirely, including the symptom/diagnosis copy. The page is plain CV content again: nothing to play, nothing gated. Don't reintroduce quiz mechanics without a fresh decision from Sagar.
 
@@ -26,56 +26,26 @@ Every design and copy decision serves this arc. Nothing on the page is decorativ
 
 ## Section-by-Section Mechanics
 
-### Section 01 — Intro / Profile Header (Identity + Scannability)
+### Listing: gallery, title, facts (identity in five seconds)
+Three figures drawn from recorded facts, then the `h1`: "Full-stack engineer in Melbourne who builds what must not break, and ships it with AI agents". The facts row gives a recruiter the screen: years, stack, work rights.
 
-**Mechanic:** A recruiter's first five seconds. Everything needed to place and contact the candidate, above the fold.
+### Intro (voice)
+Photo, the career line (Programiz, Jobss.ai, Iruka), then the first-person paragraph: "I ask a lot of questions before I write code."
 
-- Name (large, Starbucks Green), title, and a stack line kept from the old CV headline (`React · Next.js · Node.js · TypeScript · PostgreSQL · Laravel`).
-- Round profile photo to the side — the CV-format equivalent of a résumé header.
-- Contact line with `·` separators: location · phone · email · LinkedIn · GitHub. Work-rights/visa stated plainly (important for AU roles).
-- Two CTAs: "See the work" (anchor) and "Download CV" (the PDF).
+### What I bring (amenities)
+Six rows, each one claim plus where it was proven. Correctness and agentic work get equal space.
 
-### Section 02 — Summary (Voice + Positioning)
+### Work (proof, browsable)
+Six cards, each with a figure, what it was, where and when, one total and a live, stopped or pre-launch dot. Chips filter by money and stock, AI agents, or leading a team. "How it works" opens the detail, so the lead can go deep and the recruiter never has to.
 
-**Mechanic:** The one section that keeps the narrative voice. Factual credentials first, then how this person actually works.
+### How I work with AI agents (method)
+Ritulo, Slimes and the setup, short. Skills are four grouped lines, not a wall.
 
-- Opens with the CV summary (Programiz scale, Jobss.ai technical-lead role, two connected systems built during the Master's), then a short paragraph on approach (asks questions before writing code).
-- Bold sans heading, comfortable line height. No bolding inside body — paragraph rhythm does the work.
-- Spoken languages listed simply at the end — no flags, no bars.
+### Not yet proven (honesty)
+Each fault struck through and explained in place: Iruka stopped before launch, Ritulo has no users, the traffic figure is owner-reported.
 
-### Section 03 — Skills (ATS + Human Scanner)
-
-**Mechanic:** Complete and easy to scan. A hiring manager finds a specific technology in under 5 seconds. Placed early, like the reference site.
-
-- No skill bars, radar charts, or proficiency indicators.
-- Eight categories, the old CV grouping kept on purpose with the resume's new items folded in (Languages, Frontend, Backend, Data, Testing & CI, Practices, Tools, Currently learning), items as inline text separated by dots. Docker and AWS sit under "Currently learning", because the resume is explicit that they're not yet production skills.
-
-### Section 04 — Experience (Social Proof Through Specificity)
-
-**Mechanic:** Bulleted achievements, reverse-chronological. Each bullet is a concrete thing built and why it mattered.
-
-- Company name links out; period + location as right-aligned meta.
-- Bullets, not prose — factual CV register.
-- Stack tags are data, not decoration.
-
-### Section 05 — Projects (Evidence of Range)
-
-**Mechanic:** Systems built end to end, separated from paid work as on the CV.
-
-- Nexus and Aroma detailed (bulleted, with stack). Hospital E-Ticketing and Futsal Finder kept as a compact "Earlier projects" group with GitHub links.
-
-### Section 04 — Agentic Engineering (Modern Signal)
-
-**Mechanic:** Placed before Experience (Oct 2026) so the current work leads. Shows how Sagar runs development through AI agents while keeping the decisions. Three blocks: e-warehouse (honest stage: pre-launch, skeleton backend, designs not code, no users), the tools he uses (named, and stated as not his), and the agent skills library he built.
-
-**What not to claim:** no launch, customers, revenue or merchant interviews; no product features or tests in the backend yet; the playground is designs only; Claude Code and Claude Design are tools he uses, not tools he built. Update the block when the first feature ships and a merchant has seen it.
-
-### Section 07 — CTA (Closing the Loop)
-
-**Mechanic:** The sections above did the selling. CTA makes the next step obvious and low-friction.
-
-- Dark background signals conclusion. No contact form — a direct email link, a Download-CV button, socials, and a copyright line.
-- "I reply to every message" makes it feel safe to send something imperfect.
+### References, education, contact
+Five named Programiz references with no quotes. Then education, then the contact section. The contact card (copy email, "No form. I reply to every message.", work rights, resume) floats beside the page on a laptop and docks to the bottom on a phone.
 
 ## Voice and Tone
 
@@ -88,36 +58,16 @@ Every design and copy decision serves this arc. Nothing on the page is decorativ
 - **No superlatives.** Don't say "passionate" or "world-class" — let the work speak.
 - **Third person in case studies, first person in about/CTA.** The shift is intentional — professional distance in the work, personal directness in the close.
 
-## Section Labels
-
-Every section begins with a small-caps label above the heading:
-
-| Section | Label |
-|---|---|
-| Summary | SUMMARY |
-| Skills | TECHNICAL SKILLS |
-| Experience | EXPERIENCE |
-| Projects | PROJECTS |
-| Agentic Engineering | AGENTIC ENGINEERING |
-| Education | EDUCATION |
-| References | REFERENCES |
-| CTA | WHAT'S NEXT |
-
-(The Intro/profile header has no small-caps label — it leads with the name.)
-
 ## The Page Order (and Why)
 
-1. **Intro** — name, title, contact, visa; everything a recruiter needs up top
-2. **Summary** — positioning in the candidate's own voice
-3. **Skills** — scannable technology list, placed early like the reference site
-4. **Agentic Engineering** — current work and how he works with AI agents
-5. **Experience** — bulleted proof, reverse-chronological
-6. **Projects** — systems built end to end
-7. **Education** — academic credentials
-8. **References** — named vouchers
-9. **CTA** — close the loop (email + Download CV)
-
-This mirrors amitj.me/cv while keeping the candidate's distinctive summary voice.
+1. **Listing** — gallery, title, facts: who, what, where, work rights
+2. **Intro** — the voice
+3. **What I bring** — the claims, each with where it was proven
+4. **Work** — the proof, filterable
+5. **How I work with AI agents** — the method, after the proof
+6. **Not yet proven** — the faults, said plainly
+7. **References** and **education**
+8. **Contact** — the close, with the contact card present the whole way on a laptop
 
 ## What This Page Is Not
 
@@ -125,4 +75,4 @@ This mirrors amitj.me/cv while keeping the candidate's distinctive summary voice
 - No project screenshots — they invite doubt when not in production
 - No skill bars or radar charts — text-only, scannable
 - No tech stack logos in a row — identical on every developer site
-- No contact form — a direct email link and a Download-CV button instead
+- No contact form — a copy-email button, a mailto link and the resume PDF instead

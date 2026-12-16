@@ -4,15 +4,15 @@
 
 ## This Project's React Model
 
-This is a **static portfolio site**. Almost everything is a Server Component that renders once at build time. Client-side React is limited to Header/CVModal and the ambient constellation background (`components/ambient/`). The 2026 "Diagnosis Layer" game components were removed in Sept 2026.
+This is a **static portfolio site**. Almost everything is a Server Component that renders once at build time. Client-side React is limited to three small leaves. The 2026 "Diagnosis Layer" game components were removed in Sept 2026, and the constellation canvas in Dec 2026.
 
 ```
-Server Components (default): IntroSection, SummarySection, SkillsSection, ExperienceSection,
-                              ProjectsSection, AiEngineeringSection, EducationSection,
-                              ReferencesSection, CTASection, SectionLabel, StackTag,
-                              ExperienceCard, ProjectCard, AdditionalProjectCard
-Client Components ('use client'): Header, CVModal, ConstellationBackground
+Server Components (default): everything in 02-component-map.md not listed below,
+                              including every section, WorkCard and Figure
+Client Components ('use client'): ResumeDialogButton, WorkFilter, CopyEmailButton
 ```
+
+WorkFilter takes the server-rendered cards as `children` and only sets a `data-filter` attribute, so the cards and their SVG figures ship no client JS.
 
 `'use client'` components still render to static HTML at build time (this is a Next.js static export, not a browser-only app) — they just also ship JS to hydrate. Any content a client component renders is still real, crawlable HTML in `/out`, not an empty div waiting for JS.
 
@@ -158,40 +158,9 @@ export function InteractivePart({ items }) {
 
 > **Removed Sept 2026:** the `localStorage` case store (`caseStore.ts` + atomic `useSyncExternalStore` selectors) and the `useHydrated` progressive-enhancement hook went away with the gamification layer. If either pattern is needed again, both are in git history at commit `e765dc1`. Rule of thumb that still stands: if client state grows past a handful of small stores, bring in Zustand for real rather than hand-rolling more.
 
-## Imperative Browser API Ownership: the Canvas Lifecycle Pattern
+## Imperative Browser API Ownership
 
-`ConstellationBackground` (`src/components/ambient/ConstellationBackground.tsx`) owns a 2D canvas and a `requestAnimationFrame` loop — this is the canonical case the Effects Discipline section already calls out ("Subscribing to browser APIs... do need an Effect"), not an exception to "hooks over Effects."
-
-The shape to reuse for any future component that owns an imperative resource (a canvas, a `<video>` element, a websocket, a third-party widget):
-
-```tsx
-'use client'
-useEffect(() => {
-  const resource = ImperativeThing.create(ref.current)  // returns null instead of throwing
-  if (!resource) return                                 // failed setup leaves nothing to clean up
-
-  const onEvent = () => resource.doSomething()          // arrow consts, not function declarations:
-  window.addEventListener('event', onEvent)             // hoisted declarations lose TS null-narrowing
-
-  if (someGuardCondition) {                             // e.g. reducedMotion — static frame only
-    return () => window.removeEventListener('event', onEvent)
-  }
-
-  resource.start()
-  return () => {                                        // cleanup mirrors setup
-    resource.stop()
-    window.removeEventListener('event', onEvent)
-  }
-}, [someGuardCondition])
-```
-
-Rules this pattern enforces, taken from `ConstellationBackground`/`ConstellationRenderer`:
-- **All imperative state lives in a plain class (`ConstellationRenderer`), not in React state.** Node positions, pulses and pointer easing change 60 times a second; routing that through `useState` would mean 60 re-renders a second for nothing. The component has **zero** `useState` — React only tracks whether reduced motion is active.
-- **Factory returns `null` rather than throwing.** A synchronous exception inside an Effect on a static export has no error boundary to catch it gracefully; a nullable result the caller checks does not.
-- **Reduced motion is a branch inside the effect, not a skipped effect.** The renderer is still created and draws one static frame (and redraws on resize); only the loop and the pointer/scroll/click listeners are skipped.
-- **Cleanup is exhaustive and symmetric with setup** — every `addEventListener` has a matching `removeEventListener`. This is what makes React StrictMode's dev-time mount→unmount→mount double-invoke safe.
-- **Failure has a visual answer.** The wrapper's CSS radial glows are always painted beneath the canvas, so no-JS, no-2D-context and pre-mount all look intentional, never blank.
-- **Colours come from CSS tokens** (`readPalette()` reads `--constellation-ink`/`--constellation-warm` from `:root`), so a palette change is a `globals.scss` edit only.
+> **Removed Dec 2026:** the constellation canvas (`ConstellationBackground` and `ConstellationRenderer`) went away with the listing redesign. Its canvas lifecycle pattern, an effect that owns an imperative resource with symmetric cleanup and a reduced-motion branch, is in git history at commit `37e5af8`. The one browser API the site still drives is `<dialog>`: `ResumeDialogButton` calls `showModal()` and `close()` from event handlers, so it needs no effect.
 
 ## Anti-Patterns to Avoid
 
